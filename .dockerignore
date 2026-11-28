@@ -1,0 +1,11 @@
+**
+!Dockerfile
+!.dockerignore
+!requirements.txt
+!services/
+!services/ml/
+!services/ml/features.py
+!services/ml/main.py
+!services/ml/model.py
+!services/ml/artifacts/
+!services/ml/artifacts/models.joblib
