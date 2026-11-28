@@ -240,7 +240,7 @@ npm ci
 npm run dev
 ```
 
-Vite proxies API and WebSocket requests to port 8000. For a single-origin production build run `npm run build` in the frontend directory, then start the backend. FastAPI serves the build at `/`. The map uses CARTO's public Dark Matter basemap and displays its attribution.
+Vite proxies API and WebSocket requests to port 8000. For a single-origin production build run `npm run build` in the frontend directory, then start the backend. FastAPI serves the build at `/`. The map uses the OpenFreeMap Dark basemap and displays its attribution.
 
 The backend reads the root `.env` and supports `KAFKA_BOOTSTRAP_SERVERS`, `KAFKA_USERNAME`, `KAFKA_PASSWORD`, `KAFKA_SECURITY_PROTOCOL`, `KAFKA_SASL_MECHANISM`, `KAFKA_FUSION_RESULTS_TOPIC`, and `KAFKA_GROUND_TRUTH_TOPIC`. `KAFKA_DASHBOARD_GROUP` defaults to `r3ge_dashboard`. Set `DASHBOARD_EVALUATION=true` to enable simulation-only truth consumption and `/api/evaluation`. `DASHBOARD_STALE_SECONDS` defaults to 30. The Kafka consumer uses latest offsets and does not commit offsets. Use a separate `r3ge_` group for testing.
 
