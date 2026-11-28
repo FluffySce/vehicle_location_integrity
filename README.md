@@ -95,9 +95,13 @@ The Phase 4 transform consumes enriched sensor observations and publishes to `r3
 
 The estimator advances separately for each vehicle in event time. It averages the starting and ending wheel speeds over an interval, uses acceleration only to estimate a missing ending speed, and applies a small stationary deadband. The gyro propagates heading from the previous estimate. When the compass is also available, its absolute heading dominates, with less gyro weight over longer intervals because enrichment reports the instantaneous endpoint yaw rate. The model uses the midpoint bearing and a constant-turn chord approximation to move along a spherical geodesic. With sparse sampling, motion changes within the interval are uncertain because the inputs describe only its endpoints.
 
-The position filter uses a scalar covariance `P` for isotropic horizontal uncertainty. It inflates `P` for elapsed time, wheel and heading noise, uncertain interpolation, missing motion, and gaps. For an approved GPS fix it moves by `K = P / (P + R)` times the position innovation, with `R = gps_sigma_m²`, and reduces the covariance to `(1 - K)P`. The output uncertainty is `sqrt(P)` per horizontal axis. A long gap holds position and increases uncertainty because the intervening path is unobserved.
+The position filter uses a scalar covariance `P` for isotropic horizontal uncertainty. It inflates `P` for elapsed time, wheel and heading noise, uncertain interpolation, missing motion, and gaps. For an approved tracking fix it moves by `K = P / (P + R)` times the position innovation, with `R = gps_sigma_m²`, and reduces the covariance to `(1 - K)P`. The output uncertainty is `sqrt(P)` per horizontal axis. Gaps over 20 seconds are flagged and inflate uncertainty. Endpoint integration continues through 35 seconds by default. For longer gaps, prediction extrapolates from the previous observed motion for at most 20 seconds and breaks the continuity needed for motion validation.
 
-GPS gates check absolute residual, standardized innovation `residual / sqrt(P + R)`, implied speed, disagreement against the wheel-derived chord, repeated coordinates during supported motion, and a rolling motion-only displacement window. The reported wheel-speed disagreement compares GPS chord speed with mean wheel speed since the reference fix. The gate accounts for turning by comparing the two chords and allows more interpolation error on sparse samples. Reacquisition after an outage requires consecutive plausible fixes whose change agrees with odometry. The first usable fix seeds the position with status `bootstrap_unverified`. Without a usable fix, a new vehicle reports a null position.
+During tracking, GPS gates check absolute residual, standardized innovation `residual / sqrt(P + R)`, implied speed, disagreement against the wheel-derived chord, repeated coordinates during supported motion, and a rolling motion-only displacement window. The reported wheel-speed disagreement compares GPS chord speed with mean wheel speed since the reference fix, or since the previous candidate during recovery. The gate accounts for turning by comparing the two chords and allows more interpolation error on sparse samples. The first usable fix seeds the position with status `bootstrap_unverified`. Without a usable fix, a new vehicle reports a null position.
+
+In v1.1, repeated rejections, uncertainty growth, or an aging GPS anchor move the filter into recovery. A candidate track can accumulate even when it is far from the stale prior. GPS displacement must agree with the wheel and heading/gyro-derived motion on consecutive links and across the entire candidate window. Moving recovery requires at least three fixes across eight seconds and 20 meters of supported travel. Stationary recovery requires a cluster of at least five fixes across 16 seconds and uses its centroid. A large discontinuity observed directly after an accepted fix puts that offset track on hold while motion supports its continuity. If continuity is lost, a coherent sustained offset can be indistinguishable from legitimate recovery using motion sensors alone.
+
+The output exposes `recovery_status`, `recovery_candidate_count`, `estimate_stale`, and `position_confidence`. A re-anchor uses the candidate position, resets the uncertainty to at least 15 m, and reports `position_confidence: "provisional"`. The provisional label persists through later tracking fixes. `gps_accepted` means the service used the fix for localization, including a provisional re-anchor.
 
 The anomaly score is a heuristic on `[0, 1]`. It starts from half the largest normalized gate ratio, is at least 0.5 for a rejected fix, and reaches 1 for unavailable or invalid GPS or a sufficiently large inconsistency. A bootstrap fix has score 0 because no independent residual is available. The score expresses observed inconsistency or loss of availability. A residual alone cannot identify spoofing or another cause.
 
@@ -118,20 +122,25 @@ The anomaly score is a heuristic on `[0, 1]`. It starts from half the largest no
 | --- | --- |
 | Position noise | `gps_sigma_m=3`, `initial_sigma_m=10`, `process_sigma_m_per_sqrt_s=0.8` |
 | Motion noise | `wheel_sigma_mps=0.35`, `heading_sigma_deg=3`, `interpolation_sigma_mps2=0.25`, `missing_motion_sigma_mps=1.5`, `gap_sigma_mps=3` |
-| Motion limits | `max_gap_s=20`, `max_speed_mps=55`, `stationary_speed_mps=0.35` |
-| GPS integrity | `innovation_limit=4`, `max_residual_m=35`, `wheel_disagreement_mps=4`, `freeze_tolerance_m=0.25`, `freeze_travel_m=4`, `drift_window_s=25`, `drift_limit_m=22` |
-| GPS reacquisition | `reacquire_after_s=12`, `reacquire_fixes=3`, `reacquire_max_residual_m=90` |
+| Motion limits | `max_gap_s=20`, `max_prediction_s=35`, `max_speed_mps=55`, `stationary_speed_mps=0.35` |
+| GPS integrity | `innovation_limit=4`, `max_residual_m=35`, `reacquire_max_residual_m=90` (legacy setting name for the sparse tracking ceiling), `wheel_disagreement_mps=4`, `freeze_tolerance_m=0.25`, `freeze_travel_m=4`, `drift_window_s=25`, `drift_limit_m=22` |
+| Recovery triggers | `reacquire_after_s=12` after a GPS interruption, `stale_after_s=30`, `recovery_uncertainty_m=100`, `recovery_rejections=3` |
+| Recovery validation | `reacquire_fixes=3`, `recovery_duration_s=8`, `recovery_travel_m=20`, `recovery_max_link_s=15`, `recovery_motion_error_m=12`, `recovery_jump_m=60`, `recovery_initial_sigma_m=15` |
+| Stationary recovery | `recovery_stationary_speed_mps=0.75`, `recovery_stationary_fixes=5`, `recovery_stationary_duration_s=16` |
 
 Duplicate and regressing events are discarded. Missing individual measurements still produce results with warnings. Invalid event identities are logged and discarded. Valid results are published and acknowledged before the source offset is committed. A publish or commit failure stops consumption. A retry may publish the same `eventId` again. Estimator state is held in memory and resets on restart. Use one replica so each vehicle's history stays in one process. A biased initial fix or sufficiently gradual drift can evade these checks, and dead reckoning can drift without an accepted absolute fix.
 
 ### Deploy physics on Condense
 
 1. Verify the input and output topics. Grant the transform's Kafka principal read access to the enriched topic and group, write access to the physics results topic, and permission for idempotent production. Keep ground-truth topic access reserved for evaluation.
-2. Create **Physics Localization Engine** from the GitHub branch `deploy/physics` as a **Transform** (`TRANSFORM`), version `v1.0`.
-3. Build and publish `physics-localization:v1.0`, then add the custom transform to the pipeline with the runtime variables above.
+2. In the existing **Physics Localization Engine** application, select `deploy/physics` as the source for a new **Transform** (`TRANSFORM`) version, `v1.1`.
+3. Build and publish `physics-localization:v1.1`, then select that version for the deployed transform with the runtime variables above.
 
 Run the offline suite as described above. To reproduce the localization error comparison and a sample rejected result, use the seeded Phase 3 trajectories without connecting to Kafka.
 
 ```sh
 PYTHONPATH=. python tests/evaluate_physics.py --example
+PYTHONPATH=. python tests/evaluate_physics_recovery.py
 ```
+
+The recovery evaluator compares the same events against the committed v1.0 engine. An optional `--capture DIRECTORY` replays a saved enriched and ground-truth JSONL capture from a cold start. Ground truth is used to score the outputs.

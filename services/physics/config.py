@@ -19,6 +19,7 @@ class FilterSettings:
     missing_motion_sigma_mps: float = 1.5
     gap_sigma_mps: float = 3.0
     max_gap_s: int = 20
+    max_prediction_s: int = 35
     max_speed_mps: float = 55.0
     stationary_speed_mps: float = 0.35
     innovation_limit: float = 4.0
@@ -31,6 +32,18 @@ class FilterSettings:
     reacquire_after_s: int = 12
     reacquire_fixes: int = 3
     reacquire_max_residual_m: float = 90.0
+    stale_after_s: int = 30
+    recovery_uncertainty_m: float = 100.0
+    recovery_rejections: int = 3
+    recovery_max_link_s: int = 15
+    recovery_duration_s: int = 8
+    recovery_travel_m: float = 20.0
+    recovery_motion_error_m: float = 12.0
+    recovery_stationary_duration_s: int = 16
+    recovery_stationary_fixes: int = 5
+    recovery_stationary_speed_mps: float = 0.75
+    recovery_jump_m: float = 60.0
+    recovery_initial_sigma_m: float = 15.0
 
 
 @dataclass(frozen=True)
@@ -65,6 +78,7 @@ def filter_settings():
         settings.reacquire_fixes < 2
         or settings.reacquire_max_residual_m < settings.max_residual_m
         or settings.stationary_speed_mps >= settings.max_speed_mps
+        or settings.recovery_stationary_duration_s < settings.recovery_duration_s
     ):
         raise ValueError("Invalid relationship among physics thresholds")
     return settings
