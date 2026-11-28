@@ -179,3 +179,44 @@ python -m services.ml.train
 python -m services.ml.train --capture /path/to/local/snapshot
 python -m unittest discover -s tests -v
 ```
+
+## Evidence fusion and trust scoring
+
+The Phase 6 transform reads physics and ML results and emits one [fusion result](fusion-result.schema.json) keyed by `vehicleId`. It joins on `eventId` and checks both vehicle ID and event timestamp. It copies the engine scores, statuses, positions, uncertainty, and reason codes into dashboard-ready evidence. Ground truth is reserved for offline evaluation.
+
+### Join, offsets, and replay
+
+The join accepts either arrival order. Its default 2-second timeout starts on local monotonic time at the first receipt. A missing counterpart, identity conflict, or capacity eviction produces a degraded result that explains why. A single replica bounds the pending join to 1,024 events, the uncommitted receipt ledger to 4,096 records, and the per-vehicle state cache to 4,096 vehicles by default. An acknowledged ID remains in a bounded recent cache, so late counterparts and duplicates are skipped while it is retained. Conflicting same-source duplicates keep the first payload and report the conflict.
+
+A matched or degraded output must be acknowledged before its input receipts become eligible for commit. Kafka commits advance through the resolved prefix of each partition. For example, publishing offset 11's joined result cannot advance past offset 10 while 10's counterpart is pending. Invalid JSON or event identities are explicitly logged and discarded. A broker error, failed output acknowledgment, failed commit, or partition ownership change stops processing. Graceful shutdown closes without committing unresolved buffered events.
+
+Delivery is at least once. A restart, partial offset commit, fresh offset replay, or evicted deduplication ID can yield repeat output with the same `eventId`, potentially with different evidence availability. Consumers can deduplicate by `eventId` and prefer a combined result when both variants exist. An older result is still published for its event ID, with an `out_of_order` reason, and its assessment cannot modify the newer vehicle's fusion history. Consumers displaying latest vehicle state should compare event timestamps. Join expiry measures local processing time and can be delayed by a blocked Kafka publish or commit.
+
+### Integrity and localization
+
+The calibration replay compared three rule sets and a naïve union baseline. The default ML-led rule alerts on a ready ML decision, a strong independent physical contradiction, or an actual missing/invalid GPS observation. Speed impossibility, freeze during motion, an observed jump, or corroborating innovation and motion residuals are strong physics evidence. A quiet reacquisition is unknown. Weak disagreements increase displayed suspicion when repeated. An eight-second hysteresis window holds a cautious integrity classification after an alert without counting each subsequent healthy fix as a new anomaly. Both trust and displayed anomaly scores are heuristic indicators.
+
+Integrity states are `trusted` for a currently supported GPS fix, `suspicious` for weak, isolated, or recently observed evidence, `untrusted` for strong conflicts or invalid fixes, `unavailable` for explicit GPS loss, and `unknown` when evidence is insufficient. Modes `combined`, `physics_only`, and `ml_only` identify which streams arrived. A received ML warm-up result preserves the combined mode while withholding the ML vote.
+
+Fresh accepted physics estimates can be selected within a 30 m uncertainty ceiling. Provisional anchors have low confidence. A raw fix can be selected when both engines support it and the physics coordinates are unusable. Motion fallback requires a recent corroborated anchor and a fresh prediction. If a suspicious GPS fix was already used by physics, the engine lowers trust in that anchor until three clean, corroborated fixes arrive. When the current GPS-corrected estimate supplied the only uncertainty value, a selected prior prediction carries null uncertainty. Stale, poorly supported, or high-uncertainty positions can be withheld. ML-only results carry no selected position.
+
+### Fusion runtime and deployment
+
+| Variable | Default or required value |
+| --- | --- |
+| `KAFKA_BOOTSTRAP_SERVERS` | Required. Condense Kafka broker endpoints. |
+| `KAFKA_USERNAME`, `KAFKA_PASSWORD` | Required. Workspace runtime credentials. |
+| `KAFKA_PHYSICS_RESULTS_TOPIC` | `r3ge_physics_results` |
+| `KAFKA_ML_RESULTS_TOPIC` | `r3ge_ml_results` |
+| `KAFKA_FUSION_RESULTS_TOPIC` | `r3ge_fusion_results` |
+| `KAFKA_FUSION_GROUP` | `r3ge_fusion` |
+| `KAFKA_SECURITY_PROTOCOL`, `KAFKA_SASL_MECHANISM` | `SASL_PLAINTEXT`, `SCRAM-SHA-512` |
+| `KAFKA_SSL_CA_LOCATION` | Optional CA path for a TLS listener. |
+| `FUSION_JOIN_TIMEOUT_S` | `2` seconds |
+| `FUSION_MAX_PENDING`, `FUSION_MAX_INFLIGHT` | `1024` events and `4096` receipts at default settings |
+
+1. Verify the fusion output topic and grant the Kafka principal read access to both inputs and the group, plus idempotent write access to the output.
+2. Import `deploy/fusion` as **Evidence Fusion Engine**, type **Transform** (`TRANSFORM`), version `v1.0`. Build `evidence-fusion:v1.0` and publish it.
+3. Add the transform with one replica and the runtime settings above.
+
+Evaluate offline with `PYTHONPATH=. python tests/evaluate_fusion.py`. Add `--capture DIRECTORY` to replay saved enriched, ground-truth, physics, and ML JSONL files named after their Kafka topics. Each record contains `payload` and `broker_time_ms`. Calibration uses separate synthetic vehicles and seeds. The held-out data report position coverage alongside errors so a lower selected-position RMSE cannot hide unavailable positions.

@@ -1,0 +1,107 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Vehicle Localization Evidence Fusion Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "eventId", "vehicleId", "timestamp", "gps_position", "selected_position", "position_source",
+    "position_uncertainty_m", "localization_confidence", "gps_trust_score", "fused_anomaly_score",
+    "integrity_status", "is_anomaly", "fusion_mode", "join_status", "join_wait_ms", "evidence", "reasons"
+  ],
+  "properties": {
+    "eventId": { "type": "string", "minLength": 1 },
+    "vehicleId": { "type": "string", "minLength": 1 },
+    "timestamp": { "type": "integer", "minimum": 1 },
+    "gps_position": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["lat", "lon", "available"],
+      "properties": {
+        "lat": { "type": ["number", "null"], "minimum": -90, "maximum": 90 },
+        "lon": { "type": ["number", "null"], "minimum": -180, "maximum": 180 },
+        "available": { "type": "boolean" }
+      }
+    },
+    "selected_position": { "$ref": "#/definitions/position" },
+    "position_source": { "enum": ["physics_estimate", "motion_prediction", "raw_gps", "unavailable"] },
+    "position_uncertainty_m": { "$ref": "#/definitions/nonnegative" },
+    "localization_confidence": { "enum": ["high", "medium", "low", "unavailable"] },
+    "gps_trust_score": { "$ref": "#/definitions/score" },
+    "fused_anomaly_score": { "$ref": "#/definitions/score" },
+    "integrity_status": { "enum": ["trusted", "suspicious", "untrusted", "unavailable", "unknown"] },
+    "is_anomaly": { "type": "boolean" },
+    "fusion_mode": { "enum": ["combined", "physics_only", "ml_only"] },
+    "join_status": { "enum": ["matched", "timeout", "capacity", "identity_mismatch"] },
+    "join_wait_ms": { "type": "number", "minimum": 0 },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "physics_anomaly_score", "physics_gps_accepted", "physics_gps_reported_available", "physics_gps_status",
+        "physics_localization_mode", "physics_recovery_status", "physics_recovery_candidate_count",
+        "physics_estimate_stale", "physics_position_confidence", "physics_position_uncertainty_m",
+        "physics_gps_residual_m", "physics_normalized_innovation", "physics_time_since_last_accepted_gps_s",
+        "physics_rejection_reasons", "physics_motion_warnings", "physics_estimated_position",
+        "physics_predicted_position", "ml_anomaly_score", "isolation_forest_score", "autoencoder_score",
+        "ml_model_ready", "ml_is_anomaly", "ml_anomaly_reasons"
+      ],
+      "properties": {
+        "physics_anomaly_score": { "$ref": "#/definitions/score" },
+        "physics_gps_accepted": { "type": ["boolean", "null"] },
+        "physics_gps_reported_available": { "type": ["boolean", "null"] },
+        "physics_gps_status": { "type": ["string", "null"] },
+        "physics_localization_mode": { "type": ["string", "null"] },
+        "physics_recovery_status": { "type": ["string", "null"] },
+        "physics_recovery_candidate_count": { "type": ["integer", "null"], "minimum": 0 },
+        "physics_estimate_stale": { "type": ["boolean", "null"] },
+        "physics_position_confidence": { "type": ["string", "null"] },
+        "physics_position_uncertainty_m": { "$ref": "#/definitions/nonnegative" },
+        "physics_gps_residual_m": { "$ref": "#/definitions/nonnegative" },
+        "physics_normalized_innovation": { "$ref": "#/definitions/nonnegative" },
+        "physics_time_since_last_accepted_gps_s": { "type": ["integer", "null"], "minimum": 0 },
+        "physics_rejection_reasons": { "$ref": "#/definitions/codes" },
+        "physics_motion_warnings": { "$ref": "#/definitions/codes" },
+        "physics_estimated_position": { "$ref": "#/definitions/position" },
+        "physics_predicted_position": { "$ref": "#/definitions/position" },
+        "ml_anomaly_score": { "$ref": "#/definitions/score" },
+        "isolation_forest_score": { "$ref": "#/definitions/score" },
+        "autoencoder_score": { "$ref": "#/definitions/score" },
+        "ml_model_ready": { "type": ["boolean", "null"] },
+        "ml_is_anomaly": { "type": ["boolean", "null"] },
+        "ml_anomaly_reasons": { "$ref": "#/definitions/codes" }
+      }
+    },
+    "reasons": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "message"],
+        "properties": { "code": { "type": "string", "minLength": 1 }, "message": { "type": "string", "minLength": 1 } }
+      }
+    }
+  },
+  "if": { "properties": { "position_source": { "const": "unavailable" } } },
+  "then": {
+    "properties": {
+      "selected_position": { "type": "null" }, "position_uncertainty_m": { "type": "null" },
+      "localization_confidence": { "const": "unavailable" }
+    }
+  },
+  "else": { "properties": { "selected_position": { "type": "object" } } },
+  "definitions": {
+    "score": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+    "nonnegative": { "type": ["number", "null"], "minimum": 0 },
+    "codes": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+    "position": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["lat", "lon"],
+      "properties": {
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lon": { "type": "number", "minimum": -180, "maximum": 180 }
+      }
+    }
+  }
+}
