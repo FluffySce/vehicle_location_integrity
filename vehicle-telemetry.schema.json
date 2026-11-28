@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vehicle Telemetry",
+  "description": "Payload emitted by the built-in data simulator connector.",
+  "type": "object",
+  "required": [
+    "vehicleId",
+    "timestamp",
+    "location",
+    "speed",
+    "rpm",
+    "fuelLevel",
+    "engineTemp",
+    "tirePressure",
+    "ignition"
+  ],
+  "properties": {
+    "vehicleId": {
+      "type": "string",
+      "description": "Vehicle identifier."
+    },
+    "timestamp": {
+      "type": "integer",
+      "description": "Event time in Unix epoch seconds."
+    },
+    "location": {
+      "type": "object",
+      "required": ["lat", "lon"],
+      "properties": {
+        "lat": {
+          "type": "number",
+          "description": "Latitude in decimal degrees."
+        },
+        "lon": {
+          "type": "number",
+          "description": "Longitude in decimal degrees."
+        }
+      }
+    },
+    "speed": {
+      "type": "number"
+    },
+    "rpm": {
+      "type": "integer",
+      "description": "Engine revolutions per minute."
+    },
+    "fuelLevel": {
+      "type": "number"
+    },
+    "engineTemp": {
+      "type": "number"
+    },
+    "tirePressure": {
+      "type": "object",
+      "required": ["frontLeft", "frontRight", "rearLeft", "rearRight"],
+      "properties": {
+        "frontLeft": { "type": "number" },
+        "frontRight": { "type": "number" },
+        "rearLeft": { "type": "number" },
+        "rearRight": { "type": "number" }
+      }
+    },
+    "ignition": {
+      "type": "string"
+    }
+  },
+  "examples": [
+    {
+      "vehicleId": "20101093",
+      "timestamp": 1795849933,
+      "location": {
+        "lat": -88.9988,
+        "lon": -30.321
+      },
+      "speed": 75.45,
+      "rpm": 1348,
+      "fuelLevel": 53.63,
+      "engineTemp": 90,
+      "tirePressure": {
+        "frontLeft": 31.24,
+        "frontRight": 31.87,
+        "rearLeft": 34.67,
+        "rearRight": 31.82
+      },
+      "ignition": "on"
+    }
+  ]
+}
