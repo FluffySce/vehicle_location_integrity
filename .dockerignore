@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!.dockerignore
+!requirements.txt
+!services/
+!services/fusion/
+!services/fusion/join.py
+!services/fusion/main.py
+!services/fusion/policy.py
