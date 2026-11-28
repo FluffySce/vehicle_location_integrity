@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!.dockerignore
+!requirements.txt
+!services/
+!services/enrichment/
+!services/enrichment/config.py
+!services/enrichment/main.py
+!services/enrichment/simulation.py
