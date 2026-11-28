@@ -9,7 +9,8 @@
     "estimated_speed_mps", "estimated_heading_deg", "position_uncertainty_m", "localization_mode",
     "gps_status", "gps_accepted", "gps_residual_m", "gps_implied_speed_mps",
     "wheel_speed_disagreement_mps", "normalized_innovation", "drift_residual_m", "anomaly_score",
-    "rejection_reasons", "time_since_last_accepted_gps_s", "consecutive_rejected_gps", "motion_warnings"
+    "rejection_reasons", "time_since_last_accepted_gps_s", "consecutive_rejected_gps", "motion_warnings",
+    "recovery_status", "recovery_candidate_count", "estimate_stale", "position_confidence"
   ],
   "properties": {
     "eventId": { "type": "string", "minLength": 1 },
@@ -31,6 +32,18 @@
     "estimated_heading_deg": { "type": ["number", "null"], "minimum": 0, "exclusiveMaximum": 360 },
     "position_uncertainty_m": { "$ref": "#/definitions/nonnegativeOrNull" },
     "localization_mode": { "enum": ["uninitialized", "GPS-assisted", "dead-reckoning"] },
+    "recovery_status": { "enum": ["uninitialized", "tracking", "searching", "collecting", "reanchored"] },
+    "recovery_candidate_count": {
+      "type": "integer", "minimum": 0,
+      "description": "Fixes in the current candidate track, including the track used on a re-anchor event."
+    },
+    "estimate_stale": {
+      "type": "boolean", "description": "The position is in recovery and has no current trusted anchor."
+    },
+    "position_confidence": {
+      "enum": ["uninitialized", "bootstrap_unverified", "tracking", "stale", "provisional"],
+      "description": "Qualitative source and freshness indicator. Provisional means re-anchored by motion consistency without independent absolute verification."
+    },
     "gps_status": { "enum": ["bootstrap_unverified", "accepted", "rejected", "unavailable"] },
     "gps_accepted": { "type": "boolean" },
     "gps_residual_m": { "$ref": "#/definitions/nonnegativeOrNull" },
@@ -51,7 +64,8 @@
         "enum": [
           "gps_unavailable", "invalid_gps_measurement", "position_residual", "normalized_innovation",
           "gps_implied_speed", "wheel_speed_disagreement", "potential_gps_freeze",
-          "motion_window_disagreement", "reacquisition_pending", "reacquisition_motion_disagreement"
+          "motion_window_disagreement", "reacquisition_pending", "reacquisition_motion_disagreement",
+          "recovery_suspect_jump", "recovery_motion_unavailable"
         ]
       }
     },
@@ -66,6 +80,15 @@
     }
   },
   "allOf": [
+    {
+      "if": { "properties": { "recovery_status": { "const": "reanchored" } } },
+      "then": {
+        "properties": {
+          "gps_accepted": { "const": true }, "estimate_stale": { "const": false },
+          "position_confidence": { "const": "provisional" }, "recovery_candidate_count": { "minimum": 2 }
+        }
+      }
+    },
     {
       "if": { "properties": { "gps_status": { "const": "accepted" } } },
       "then": { "properties": { "gps_accepted": { "const": true }, "time_since_last_accepted_gps_s": { "const": 0 } } },
