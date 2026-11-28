@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ML Telemetry Anomaly Result",
+  "description": "Heuristic anomaly indicators from enriched telemetry. Scores are not probabilities.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "eventId", "vehicleId", "timestamp", "isolation_forest_score", "autoencoder_score",
+    "anomaly_score", "is_anomaly", "model_ready", "anomaly_reasons"
+  ],
+  "properties": {
+    "eventId": { "type": "string", "minLength": 1 },
+    "vehicleId": { "type": "string", "minLength": 1 },
+    "timestamp": { "type": "integer", "minimum": 1 },
+    "isolation_forest_score": { "$ref": "#/definitions/score" },
+    "autoencoder_score": { "$ref": "#/definitions/score" },
+    "anomaly_score": { "$ref": "#/definitions/score" },
+    "is_anomaly": { "type": "boolean" },
+    "model_ready": { "type": "boolean" },
+    "anomaly_reasons": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "warmup", "sampling_gap", "gps_unavailable", "invalid_gps", "missing_motion", "insufficient_measurements",
+          "wheel_speed_disagreement", "heading_disagreement", "acceleration_disagreement",
+          "gps_acceleration_disagreement", "yaw_disagreement", "gps_turn_disagreement",
+          "gps_displacement_residual", "short_motion_residual", "rolling_motion_residual",
+          "rolling_speed_disagreement", "gps_repeats_while_moving", "unusual_feature_pattern",
+          "multiscale_motion_residual", "persistent_directional_disagreement",
+          "lateral_motion_disagreement", "gps_motion_at_low_wheel_speed"
+        ]
+      }
+    }
+  },
+  "if": { "properties": { "model_ready": { "const": true } } },
+  "then": {
+    "properties": {
+      "isolation_forest_score": { "type": "number" },
+      "autoencoder_score": { "type": "number" },
+      "anomaly_score": { "type": "number" }
+    }
+  },
+  "else": {
+    "properties": {
+      "isolation_forest_score": { "type": "null" },
+      "autoencoder_score": { "type": "null" },
+      "anomaly_score": { "type": "null" },
+      "is_anomaly": { "const": false }
+    }
+  },
+  "definitions": {
+    "score": { "type": ["number", "null"], "minimum": 0, "maximum": 1 }
+  }
+}

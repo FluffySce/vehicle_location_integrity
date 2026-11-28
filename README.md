@@ -144,3 +144,38 @@ PYTHONPATH=. python tests/evaluate_physics_recovery.py
 ```
 
 The recovery evaluator compares the same events against the committed v1.0 engine. An optional `--capture DIRECTORY` replays a saved enriched and ground-truth JSONL capture from a cold start. Ground truth is used to score the outputs.
+
+## ML anomaly detection
+
+The Phase 5 transform consumes enriched GPS and motion observations and publishes [ML results](ml-result.schema.json) keyed by `vehicleId`. It shares the input `eventId` with the physics transform. ML inference subscribes only to enriched telemetry. Ground truth is used offline for evaluation and threshold calibration, and physics results are used only for comparison.
+
+Features use per-vehicle causal windows of up to 32 seconds. They include GPS displacement and speed, wheel-speed and heading disagreement, acceleration and yaw consistency, repeated GPS while wheels indicate movement, and GPS availability. Short and long displacement comparisons measure sustained directional disagreement and GPS motion at low wheel speed. The path approximation uses wheel-speed endpoints with a bounded acceleration correction, and measured heading with short-interval gyro support. GPS gaps clear the displacement window. The first two events for a vehicle, or after a sampling gap over 35 seconds, have nullable scores and `model_ready: false`. Duplicate and regressing events are skipped.
+
+The artifact contains an 80-tree Isolation Forest over GPS disagreement features and a reconstruction autoencoder with topology **23 → 18 → 5 → 18 → 23**. Both fit only normal synthetic windows. Preprocessing uses `log1p`, training medians for missing values, a robust interquartile scale, and clipping. The autoencoder weights reconstruction errors on persistent-motion features more heavily. Both scores map to empirical percentiles of frozen validation-normal scores. The combined score takes the maximum of the forest score and an attenuated autoencoder score. A reported GPS dropout sets the combined score to 1 after warm-up. The attenuation and decision thresholds are selected on a labeled synthetic validation split with a 10% normal false-positive budget and extra weight on drift recall. These scores are heuristic indicators. Feature reasons report prominent measured deviations.
+
+Training, calibration, and test data use distinct vehicle IDs, seeds, and time ranges. New per-vehicle feature histories are built for every split. The live holdout uses a recent read-only capture inside Kafka's 30-minute retention window. It is joined by `eventId` for scoring, with neither data nor labels used to fit the artifact or set its thresholds. Published live telemetry describes simulated vehicles. Drift that develops slowly, sparse turns, subtle spoofing after a gap, and measurement jitter can evade detection or produce false positives.
+
+### ML runtime and deployment
+
+| Environment variable | Default or required value |
+| --- | --- |
+| `KAFKA_BOOTSTRAP_SERVERS` | Required. Condense broker endpoints. |
+| `KAFKA_USERNAME`, `KAFKA_PASSWORD` | Required. Workspace Kafka credentials as runtime secrets. |
+| `KAFKA_ENRICHED_TOPIC` | `r3ge_enriched_telemetry` |
+| `KAFKA_ML_RESULTS_TOPIC` | `r3ge_ml_results` |
+| `KAFKA_ML_GROUP` | `r3ge_ml` |
+| `KAFKA_SECURITY_PROTOCOL`, `KAFKA_SASL_MECHANISM` | `SASL_PLAINTEXT`, `SCRAM-SHA-512` |
+| `KAFKA_SSL_CA_LOCATION` | Optional CA bundle path when using a TLS listener. |
+
+1. Verify the enriched input and ML output topics. Grant the Kafka principal read access to the enriched topic and ML group, and write access to the ML output topic with idempotent production.
+2. Create **ML Anomaly Detection** from branch `deploy/ml` as a **Transform** (`TRANSFORM`), version `v1.0`. Build and publish `ml-anomaly-detection:v1.0`, then add the transform with the runtime variables above.
+3. Run one replica for continuous per-vehicle feature histories. Runtime loads the trusted repository artifact with the pinned dependencies. Feature histories warm up again after a restart. A result is written and acknowledged before committing the input offset, so consumers can deduplicate a retry by `eventId`.
+
+Train or evaluate locally with Python 3.12. The optional capture directory accepts local `r3ge_enriched_telemetry.jsonl` and `r3ge_ground_truth.jsonl` files, and optionally `r3ge_physics_results.jsonl`. Each JSONL record wraps the input object in a `payload` field. These commands run offline.
+
+```sh
+python -m pip install -r requirements.txt fastjsonschema
+python -m services.ml.train
+python -m services.ml.train --capture /path/to/local/snapshot
+python -m unittest discover -s tests -v
+```
