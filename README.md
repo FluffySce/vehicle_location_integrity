@@ -34,3 +34,57 @@ The database is `data/telemetry.db` locally and `/app/data/telemetry.db` in the 
 Container-local SQLite can be lost when Condense replaces or redeploys the container. Kafka group offsets can survive this loss, so the same group can resume after records that are missing from the replacement database. Use a single collector instance and, if the workspace supports persistent mounts, use a writable volume at `/app/data` for UID/GID `10001:10001`. Confirm storage support before relying on this deployment for durable history.
 
 Invalid JSON or a failed SQLite write stops the collector at the affected record and leaves its Kafka offset uncommitted.
+
+## Synthetic telemetry enrichment
+
+The Phase 3 transform uses the source `vehicleId` and event timestamp to drive independent simulated vehicles. All output is marked `synthetic: true`. The coordinates and measurements describe synthetic vehicles and do not reconstruct real vehicle locations. The transform ignores the native simulator's coordinates, speed, RPM, and ignition. Both outputs carry the source topic, partition, and offset. Their shared `eventId` is `topic:partition:offset`, and both Kafka record keys are `vehicleId`.
+
+| Topic | Content |
+| --- | --- |
+| `r3ge_vehicle_telematics` | Input triggers with a nonblank string vehicle ID and a positive integer Unix timestamp in seconds. |
+| `r3ge_enriched_telemetry` | Simulated GPS and noisy wheel speed, heading, longitudinal acceleration, and gyroscope yaw rate. See [enriched schema](enriched-telemetry.schema.json). |
+| `r3ge_ground_truth` | True synthetic position, speed, heading, acceleration, yaw rate, and GPS fault label. See [ground-truth schema](ground-truth.schema.json). |
+
+The simulation uses one-second kinematic steps with seeded driving commands, including braking, stops, and turns. Default limits for truth are 30 m/s speed, 2.5 m/s² acceleration, 4 m/s² braking, 0.25 rad/s yaw rate, and 2.5 m/s² lateral acceleration. GPS noise is applied in local north/east meters, and the motion sensors have independent Gaussian measurement noise. Output headings use degrees clockwise from north. Positive yaw increases the heading. The simulation has no road network, routing, or vehicle dynamics model.
+
+Each vehicle accepts strictly increasing timestamps. Invalid, duplicate, regressing, and age-window-rejected triggers are logged and committed without producing either output. After a long gap, the simulation runs normal motion for up to the configured gap limit, brakes for as long as time permits, and remains parked for the remainder. Vehicle state lives in memory. Run one replica to keep each vehicle's input history in one process. A restart begins each vehicle at its seeded starting position when its next trigger arrives, so replay from a different starting offset can change values while preserving event IDs.
+
+### Runtime variables
+
+`.env.example` lists all settings. The service reads the repository-root `.env` for local use and gives runtime environment variables precedence. Condense needs a Kafka principal with read access to the input topic and consumer group, write access to both output topics, and permission to use an idempotent producer. Create or verify both output topics before deployment.
+
+| Variable | Default or required value |
+| --- | --- |
+| `KAFKA_BOOTSTRAP_SERVERS` | Required. Kafka broker endpoints, comma-separated. |
+| `KAFKA_USERNAME`, `KAFKA_PASSWORD` | Required. Set the workspace credentials as runtime secrets. |
+| `KAFKA_RAW_TOPIC` | `r3ge_vehicle_telematics` |
+| `KAFKA_ENRICHED_TOPIC` | `r3ge_enriched_telemetry` |
+| `KAFKA_GROUND_TRUTH_TOPIC` | `r3ge_ground_truth` |
+| `KAFKA_ENRICHMENT_GROUP` | `r3ge_enrichment` |
+| `KAFKA_SECURITY_PROTOCOL`, `KAFKA_SASL_MECHANISM` | `SASL_PLAINTEXT`, `SCRAM-SHA-512` |
+| `KAFKA_SSL_CA_LOCATION` | Optional private CA bundle path inside the container for a TLS listener. |
+| `ENRICHMENT_SEED` | `42`. Same seed, settings, and per-vehicle trigger history reproduce the same data. |
+| `ENRICHMENT_START_POSITIONS` | JSON array of `[lat, lon]` points. Defaults to three positions near Bengaluru. |
+| `ENRICHMENT_MAX_EVENT_AGE_S` | `0` disables past wall-clock age checks so a new group can process retained history. Set a positive value to discard late arrivals. |
+| `ENRICHMENT_MAX_FUTURE_S` | `300` seconds of allowed future clock skew. |
+| `ENRICHMENT_MAX_GAP_S` | `120` seconds of normal motion before braking on a long gap. |
+| `ENRICHMENT_SENSOR_NOISE` | JSON object overriding individual standard deviations. See `.env.example` for names and units. |
+| `ENRICHMENT_ANOMALIES` | JSON object replacing the default scenarios. Use `{}` to disable all faults. |
+| `ENRICHMENT_ANOMALY_COOLDOWN_S` | `15` seconds after the first healthy event following a fault. |
+
+GPS faults start only on eligible events, after the first healthy fix and outside any active fault or cooldown. Each configured type has a probability per eligible event and a duration in event-time seconds. Probabilities must total at most 1. Spoofing adds a fixed abrupt bias, drift ramps a bias over the configured duration, and excessive noise adds Gaussian GPS error. Their severity is configured in meters. Dropout makes both coordinates null. Freeze reuses the last healthy fix while the simulated vehicle continues its normal motion. Duration controls dropout and freeze. The truth stream reports null severity for dropout and the measured stale-fix error for freeze. GPS fault settings never affect simulated motion or the independent motion sensors.
+
+The transform synchronously commits accepted input offsets only after both Kafka delivery callbacks report success. A delivery or commit failure stops processing so a later offset cannot skip the failed event. The topics are published separately, so a partial publish or failed commit can leave duplicates or a temporarily unpaired record. Deduplicate by `eventId` within each topic. A full replay from the same starting offsets and with the same settings is needed to reproduce payload values after a restart.
+
+### Condense deployment and offline tests
+
+1. In **Applications**, import the GitHub repository using `deploy/enrichment`. Name the application **Telemetry Enrichment**, select **Transform** (`TRANSFORM`), and use version `v1.0`.
+2. Build the root Dockerfile as `telemetry-enrichment:v1.0` and publish the application as a custom transform.
+3. Add the published transform to the pipeline, set the runtime variables above, and deploy one replica. Route normal consumers to the enriched topic and reserve the ground-truth topic for evaluation.
+
+The offline test suite uses fake Kafka clients and a JSON Schema validator. It opens no Kafka connections. Install the runtime dependencies from the shared root requirements file and add `fastjsonschema` for local tests.
+
+```sh
+python -m pip install -r requirements.txt fastjsonschema
+python -m unittest discover -s tests -v
+```

@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Synthetic Vehicle Ground Truth",
+  "description": "Independent simulated trajectory and GPS fault labels for evaluation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "eventId", "vehicleId", "timestamp", "synthetic", "source", "position",
+    "speed_mps", "heading_deg", "acceleration_mps2", "yaw_rate_radps", "anomaly"
+  ],
+  "properties": {
+    "eventId": { "type": "string", "pattern": "^[^:]+:[0-9]+:[0-9]+$" },
+    "vehicleId": { "type": "string", "minLength": 1 },
+    "timestamp": { "type": "integer", "minimum": 1, "description": "Unix epoch seconds." },
+    "synthetic": { "const": true },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["topic", "partition", "offset"],
+      "properties": {
+        "topic": { "type": "string", "minLength": 1 },
+        "partition": { "type": "integer", "minimum": 0 },
+        "offset": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "position": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lat", "lon"],
+      "properties": {
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lon": { "type": "number", "minimum": -180, "maximum": 180 }
+      }
+    },
+    "speed_mps": { "type": "number", "minimum": 0 },
+    "heading_deg": { "type": "number", "minimum": 0, "exclusiveMaximum": 360 },
+    "acceleration_mps2": { "type": "number" },
+    "yaw_rate_radps": { "type": "number" },
+    "anomaly": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "active", "severity_m"],
+      "properties": {
+        "type": {
+          "enum": ["normal", "spoof", "drift", "dropout", "freeze", "excessive_noise"]
+        },
+        "active": { "type": "boolean" },
+        "severity_m": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "Bias distance for spoof/drift, added standard deviation for noise, actual stale-fix error for freeze, 0 for normal, null for dropout."
+        }
+      },
+      "if": { "properties": { "type": { "const": "normal" } } },
+      "then": { "properties": { "active": { "const": false }, "severity_m": { "const": 0 } } },
+      "else": {
+        "properties": { "active": { "const": true } },
+        "if": { "properties": { "type": { "const": "dropout" } } },
+        "then": { "properties": { "severity_m": { "type": "null" } } },
+        "else": { "properties": { "severity_m": { "type": "number" } } }
+      }
+    }
+  }
+}

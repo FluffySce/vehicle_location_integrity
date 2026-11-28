@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Synthetic Enriched Telemetry",
+  "description": "Simulated sensor observations triggered by a source Kafka event.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["eventId", "vehicleId", "timestamp", "synthetic", "source", "gps", "motion"],
+  "properties": {
+    "eventId": { "type": "string", "pattern": "^[^:]+:[0-9]+:[0-9]+$" },
+    "vehicleId": { "type": "string", "minLength": 1 },
+    "timestamp": { "type": "integer", "minimum": 1, "description": "Unix epoch seconds." },
+    "synthetic": { "const": true },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["topic", "partition", "offset"],
+      "properties": {
+        "topic": { "type": "string", "minLength": 1 },
+        "partition": { "type": "integer", "minimum": 0 },
+        "offset": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "gps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lat", "lon", "available"],
+      "properties": {
+        "lat": { "type": ["number", "null"], "minimum": -90, "maximum": 90 },
+        "lon": { "type": ["number", "null"], "minimum": -180, "maximum": 180 },
+        "available": { "type": "boolean" }
+      },
+      "if": { "properties": { "available": { "const": true } } },
+      "then": { "properties": { "lat": { "type": "number" }, "lon": { "type": "number" } } },
+      "else": { "properties": { "lat": { "type": "null" }, "lon": { "type": "null" } } }
+    },
+    "motion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["speed_mps", "heading_deg", "acceleration_mps2", "yaw_rate_radps"],
+      "properties": {
+        "speed_mps": { "type": "number", "minimum": 0, "description": "Simulated wheel speed." },
+        "heading_deg": { "type": "number", "minimum": 0, "exclusiveMaximum": 360 },
+        "acceleration_mps2": { "type": "number" },
+        "yaw_rate_radps": { "type": "number" }
+      }
+    }
+  }
+}
