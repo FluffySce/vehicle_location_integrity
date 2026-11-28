@@ -220,3 +220,30 @@ Fresh accepted physics estimates can be selected within a 30 m uncertainty ceili
 3. Add the transform with one replica and the runtime settings above.
 
 Evaluate offline with `PYTHONPATH=. python tests/evaluate_fusion.py`. Add `--capture DIRECTORY` to replay saved enriched, ground-truth, physics, and ML JSONL files named after their Kafka topics. Each record contains `payload` and `broker_time_ms`. Calibration uses separate synthetic vehicles and seeds. The held-out data report position coverage alongside errors so a lower selected-position RMSE cannot hide unavailable positions.
+
+## Live dashboard
+
+R3GE Integrity provides a live fleet view, vehicle evidence and trajectories, and an optional simulation-only ground-truth evaluation. State stays in bounded memory and starts empty after restart. The operational view consumes only fusion results. Evaluation can additionally consume ground truth and joins events by eventId, vehicle ID and timestamp. Evaluation metrics cover currently retained matched events, with individual and common-availability RMSE reported separately.
+
+Start the backend and frontend from the repository root with Python 3.12 and Node.js.
+
+```sh
+python -m pip install -r requirements.txt -r dashboard/backend/requirements.txt
+uvicorn dashboard.backend.app:app --host 127.0.0.1 --port 8000
+```
+
+In a second terminal run the following commands.
+
+```sh
+cd dashboard/frontend
+npm ci
+npm run dev
+```
+
+Vite proxies API and WebSocket requests to port 8000. For a single-origin production build run `npm run build` in the frontend directory, then start the backend. FastAPI serves the build at `/`. The map uses CARTO's public Dark Matter basemap and displays its attribution.
+
+The backend reads the root `.env` and supports `KAFKA_BOOTSTRAP_SERVERS`, `KAFKA_USERNAME`, `KAFKA_PASSWORD`, `KAFKA_SECURITY_PROTOCOL`, `KAFKA_SASL_MECHANISM`, `KAFKA_FUSION_RESULTS_TOPIC`, and `KAFKA_GROUND_TRUTH_TOPIC`. `KAFKA_DASHBOARD_GROUP` defaults to `r3ge_dashboard`. Set `DASHBOARD_EVALUATION=true` to enable simulation-only truth consumption and `/api/evaluation`. `DASHBOARD_STALE_SECONDS` defaults to 30. The Kafka consumer uses latest offsets and does not commit offsets. Use a separate `r3ge_` group for testing.
+
+The API exposes `GET /health`, `/api/vehicles`, `/api/vehicles/{id}`, `/api/vehicles/{id}/history?seconds=300`, `/api/alerts`, `/api/metrics`, and optionally `/api/evaluation?vehicle_id=...`. `WS /ws/live` sends snapshots containing `vehicles`, `metrics`, and `alerts` on connection and on updates. Clients can send a text ping to request a refreshed snapshot. Times in telemetry are Unix seconds, and `received_at` is the backend receive time. Fleet values describe latest non-stale events, while evaluation and charts describe bounded in-memory histories.
+
+The `deploy/dashboard` branch contains a multi-stage image that installs Python packages from the Tsinghua mirror and serves the compiled frontend through FastAPI. Condense documentation describes an HTTP(S) exposure option for application testing, but production routing and WebSocket support depend on the workspace configuration and should be verified there. [Condense Applications](https://docs.zeliot.in/condense/condense-app-getting-started/applications)

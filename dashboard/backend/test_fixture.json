@@ -1,0 +1,81 @@
+{
+  "eventId": "r3ge_vehicle_telematics:0:15186",
+  "vehicleId": "20101094",
+  "timestamp": 1795888099,
+  "gps_position": {
+    "lat": 12.870233882545243,
+    "lon": 77.78954148018033,
+    "available": true
+  },
+  "selected_position": {
+    "lat": 12.870233361471747,
+    "lon": 77.78971894675334
+  },
+  "position_source": "motion_prediction",
+  "position_uncertainty_m": null,
+  "localization_confidence": "low",
+  "gps_trust_score": 0.22,
+  "fused_anomaly_score": 0.78,
+  "integrity_status": "suspicious",
+  "is_anomaly": true,
+  "fusion_mode": "combined",
+  "join_status": "matched",
+  "join_wait_ms": 4.0,
+  "evidence": {
+    "physics_anomaly_score": 0.4721691496945225,
+    "physics_gps_accepted": true,
+    "physics_gps_reported_available": true,
+    "physics_gps_status": "accepted",
+    "physics_localization_mode": "GPS-assisted",
+    "physics_recovery_status": "tracking",
+    "physics_recovery_candidate_count": 0,
+    "physics_estimate_stale": false,
+    "physics_position_confidence": "provisional",
+    "physics_position_uncertainty_m": 2.424281642291382,
+    "physics_gps_residual_m": 19.237735528012923,
+    "physics_normalized_innovation": 3.77735319755618,
+    "physics_time_since_last_accepted_gps_s": 0,
+    "physics_rejection_reasons": [],
+    "physics_motion_warnings": [],
+    "physics_estimated_position": {
+      "lat": 12.870233701754454,
+      "lon": 77.78960305829145
+    },
+    "physics_predicted_position": {
+      "lat": 12.870233361471747,
+      "lon": 77.78971894675334
+    },
+    "ml_anomaly_score": 0.9619802620935124,
+    "isolation_forest_score": 0.9619802620935124,
+    "autoencoder_score": 0.7477754408671736,
+    "ml_model_ready": true,
+    "ml_is_anomaly": true,
+    "ml_anomaly_reasons": [
+      "gps_motion_at_low_wheel_speed",
+      "lateral_motion_disagreement",
+      "multiscale_motion_residual"
+    ]
+  },
+  "reasons": [
+    {
+      "code": "provisional_anchor",
+      "message": "The physics anchor is provisional or independently unverified."
+    },
+    {
+      "code": "ml_alert",
+      "message": "The ready ML detector crossed its calibrated alert threshold."
+    },
+    {
+      "code": "anchor_risk",
+      "message": "Recent suspicious GPS updates may have influenced the physics estimate."
+    },
+    {
+      "code": "prediction_selected",
+      "message": "Motion prediction was selected using a recent corroborated anchor."
+    },
+    {
+      "code": "prediction_uncertainty_unknown",
+      "message": "The available uncertainty applies to the GPS-corrected estimate."
+    }
+  ]
+}
