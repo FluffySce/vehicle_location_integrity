@@ -1,0 +1,11 @@
+**
+!Dockerfile
+!.dockerignore
+!requirements.txt
+!services/
+!services/physics/
+!services/physics/config.py
+!services/physics/geometry.py
+!services/physics/localization.py
+!services/physics/main.py
+!services/physics/observation.py
