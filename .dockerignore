@@ -1,0 +1,7 @@
+**
+!Dockerfile
+!.dockerignore
+!requirements.txt
+!services/
+!services/collector/
+!services/collector/main.py
