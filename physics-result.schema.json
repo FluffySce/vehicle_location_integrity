@@ -1,0 +1,101 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Physics Localization Result",
+  "description": "Localization estimate and observable GPS integrity indicators for an enriched telemetry event.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "eventId", "vehicleId", "timestamp", "gps", "predicted_position", "estimated_position",
+    "estimated_speed_mps", "estimated_heading_deg", "position_uncertainty_m", "localization_mode",
+    "gps_status", "gps_accepted", "gps_residual_m", "gps_implied_speed_mps",
+    "wheel_speed_disagreement_mps", "normalized_innovation", "drift_residual_m", "anomaly_score",
+    "rejection_reasons", "time_since_last_accepted_gps_s", "consecutive_rejected_gps", "motion_warnings"
+  ],
+  "properties": {
+    "eventId": { "type": "string", "minLength": 1 },
+    "vehicleId": { "type": "string", "minLength": 1 },
+    "timestamp": { "type": "integer", "minimum": 1 },
+    "gps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lat", "lon", "available"],
+      "properties": {
+        "lat": { "type": ["number", "null"], "minimum": -90, "maximum": 90 },
+        "lon": { "type": ["number", "null"], "minimum": -180, "maximum": 180 },
+        "available": { "type": "boolean", "description": "Reported availability, before validating coordinates." }
+      }
+    },
+    "predicted_position": { "$ref": "#/definitions/position" },
+    "estimated_position": { "$ref": "#/definitions/position" },
+    "estimated_speed_mps": { "$ref": "#/definitions/nonnegativeOrNull" },
+    "estimated_heading_deg": { "type": ["number", "null"], "minimum": 0, "exclusiveMaximum": 360 },
+    "position_uncertainty_m": { "$ref": "#/definitions/nonnegativeOrNull" },
+    "localization_mode": { "enum": ["uninitialized", "GPS-assisted", "dead-reckoning"] },
+    "gps_status": { "enum": ["bootstrap_unverified", "accepted", "rejected", "unavailable"] },
+    "gps_accepted": { "type": "boolean" },
+    "gps_residual_m": { "$ref": "#/definitions/nonnegativeOrNull" },
+    "gps_implied_speed_mps": { "$ref": "#/definitions/nonnegativeOrNull" },
+    "wheel_speed_disagreement_mps": { "$ref": "#/definitions/nonnegativeOrNull" },
+    "normalized_innovation": { "$ref": "#/definitions/nonnegativeOrNull" },
+    "drift_residual_m": { "$ref": "#/definitions/nonnegativeOrNull" },
+    "anomaly_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Heuristic GPS consistency or availability score. It is not a calibrated probability."
+    },
+    "rejection_reasons": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "gps_unavailable", "invalid_gps_measurement", "position_residual", "normalized_innovation",
+          "gps_implied_speed", "wheel_speed_disagreement", "potential_gps_freeze",
+          "motion_window_disagreement", "reacquisition_pending", "reacquisition_motion_disagreement"
+        ]
+      }
+    },
+    "time_since_last_accepted_gps_s": { "type": ["integer", "null"], "minimum": 0 },
+    "consecutive_rejected_gps": { "type": "integer", "minimum": 0 },
+    "motion_warnings": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": ["wheel_speed_missing", "heading_missing", "acceleration_missing", "yaw_rate_missing", "sampling_gap"]
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "gps_status": { "const": "accepted" } } },
+      "then": { "properties": { "gps_accepted": { "const": true }, "time_since_last_accepted_gps_s": { "const": 0 } } },
+      "else": { "properties": { "gps_accepted": { "const": false } } }
+    },
+    {
+      "if": { "properties": { "localization_mode": { "const": "uninitialized" } } },
+      "then": {
+        "properties": {
+          "estimated_position": { "type": "null" }, "predicted_position": { "type": "null" },
+          "position_uncertainty_m": { "type": "null" }
+        }
+      },
+      "else": {
+        "properties": {
+          "estimated_position": { "type": "object" }, "position_uncertainty_m": { "type": "number" }
+        }
+      }
+    }
+  ],
+  "definitions": {
+    "nonnegativeOrNull": { "type": ["number", "null"], "minimum": 0 },
+    "position": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["lat", "lon"],
+      "properties": {
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lon": { "type": "number", "minimum": -180, "maximum": 180 }
+      }
+    }
+  }
+}
