@@ -251,3 +251,32 @@ The `deploy/dashboard` branch contains a multi-stage image that installs Python 
 ## Phase 8 live evaluation
 
 The [experimental report](evaluation/REPORT.md) contains the final deployed-pipeline capture, detector and localization comparisons, recovery metrics, reproducible figures and a static simulation replay.
+
+## Public replay dashboard
+
+Replay Mode uses the [sanitized Phase 8 recording](evaluation/replay/) with 600 events over 9 minutes and 59 seconds. It runs in the browser without FastAPI, Kafka, or deployment secrets. The fleet map, vehicle history, anomaly feed and simulation evaluation use events at or before the playback cursor. Simulation metrics are for the selected vehicle and history window. **Benchmark Results** uses the separate 1,800-event Phase 8 experiment. OpenFreeMap provides the optional basemap. The map keeps its telemetry layers if the basemap request fails.
+
+To preview the production replay build locally with Node.js 22, run from the repository root
+
+```sh
+npm ci --prefix dashboard/frontend
+npm run build:replay --prefix dashboard/frontend
+npm run preview --prefix dashboard/frontend -- --mode replay --host 127.0.0.1
+```
+
+The existing `npm run dev` and `npm run build` commands default to Live Mode. From a full checkout, the Live dashboard offers **Open recording** to switch modes. The public build always starts in Replay Mode and writes to a separate `dist-replay` directory. View links use hash navigation, so they work on a static server without rewrite rules.
+
+### Vercel settings
+
+Import `FluffySce/vehicle_location_integrity` into a Vercel project. Set the Production environment’s **Branch Tracking** to `deploy/replay` and use the repository root. The checked-in `vercel.json` provides the install command, build command and output directory.
+
+| Setting | Value |
+| --- | --- |
+| Production branch | `deploy/replay` |
+| Root Directory | Repository root |
+| Framework Preset | Other |
+| Node.js Version | 22.x |
+| Install Command | `npm ci --prefix dashboard/frontend` |
+| Build Command | `npm run build:replay --prefix dashboard/frontend` |
+| Output Directory | `dashboard/frontend/dist-replay` |
+| Environment Variables | None |

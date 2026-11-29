@@ -20,4 +20,5 @@ data/
 # Dashboard generated assets
 node_modules/
 dashboard/frontend/dist/
+dashboard/frontend/dist-replay/
 *.tsbuildinfo

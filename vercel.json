@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci --prefix dashboard/frontend",
+  "buildCommand": "npm run build:replay --prefix dashboard/frontend",
+  "outputDirectory": "dashboard/frontend/dist-replay"
+}
