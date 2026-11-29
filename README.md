@@ -4,7 +4,7 @@ R3GE Integrity is a vehicle localization integrity system. It checks whether a r
 
 [Open the interactive dashboard](https://r3ge-integrity.vercel.app/) · [Detailed documentation](docs/README.md) · [Experimental report](evaluation/REPORT.md)
 
-**Demo video:** [Add unlisted video URL]
+**Demo video:** [https://youtu.be/xRIlU8_doBc]
 
 ![Public R3GE Integrity replay showing fleet status, a selected vehicle, and raw and fusion position traces](docs/assets/screenshots/fleet-overview.png)
 
