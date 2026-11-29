@@ -22,13 +22,15 @@ Condense runs the computational pipeline. The native Telematics Simulator starts
 
 ## Team information
 
-Fill in the organizer’s form privately. Add one row per person.
+Enter contact details directly in the organizer’s private form.
 
 **Team name:** [Official team name]
 
 | Member name | Email | Phone |
 | --- | --- | --- |
-| [Full name] | [Email address] | [Phone number] |
+| Farhan Khan | [Enter privately] | [Enter privately] |
+| Affaan Jaweed | [Enter privately] | [Enter privately] |
+| Mohammed Abrar | [Enter privately] | [Enter privately] |
 
 ## Jury access
 
@@ -38,11 +40,11 @@ Fill in the organizer’s form privately. Add one row per person.
 
 [Paste the full 40-character SHA of the final judged commit here in the submission form.]
 
-After adding the confirmed license and any final edits, run `git rev-parse HEAD` from the repository root. Push that commit and verify the SHA resolves on GitHub.
+After any final edits, run `git rev-parse HEAD` from the repository root. Push that commit and verify the SHA resolves on GitHub.
 
 ## Submission archive
 
-Place the genuine screenshot of the running Condense Pipeline Canvas at `docs/assets/screenshots/condense-pipeline.png`. Check that it shows the relevant topology and that private settings, secrets and unrelated workspace details are out of frame. The README reserves this location. After supplying the screenshot, replace its visible placeholder there with the image.
+The README includes the genuine [Condense Pipeline Canvas screenshot](../docs/assets/screenshots/condense-pipeline.png). It shows the six deployed components.
 
 With the screenshot in place, run this command from the repository root. Supply the official team name when prompted. It archives only the three listed images.
 
@@ -68,9 +70,10 @@ Upload the ZIP to the chosen storage provider and give it **Anyone with the link
 
 - [ ] Confirm the team name and enter every member’s name, email and phone privately.
 - [ ] Record and upload a demo video of at most five minutes. Check access in a private window.
-- [ ] Capture the actual Condense pipeline screenshot and replace the README placeholder.
+- [x] Capture the actual Condense pipeline screenshot and include it in the README.
 - [ ] Build and upload the ZIP. Verify all three filenames and public download access.
-- [ ] Confirm the open-source license with the team, add it, and review the [publication audit](PUBLICATION_REVIEW.md) before making the repository public.
+- [x] Confirm and add the [MIT License](../LICENSE).
+- [ ] Review the [publication audit](PUBLICATION_REVIEW.md) before making the repository public.
 - [ ] Check the GitHub repository, final full commit SHA, experiment report, public dashboard, demo video and archive links without your signed-in session.
 - [ ] Verify the jury’s Condense access instructions with the workspace administrator. Keep passwords and tokens out of the form.
 - [ ] Recheck the links if a new submission is needed before the deadline. The organizers use the latest submission.

@@ -34,9 +34,7 @@ Condense runs the live computation. Its native simulator starts the stream, mana
 
 The deployed Dashboard Output Connector is part of the Condense pipeline. The local Live Mode dashboard connects to the fusion Kafka topic through FastAPI. The public Vercel dashboard serves a recorded session, so judges can explore the output without access to the workspace or a continuously running web backend.
 
-**[INSERT ACTUAL CONDENSE PIPELINE SCREENSHOT HERE]**
-
-<!-- Intended asset path: docs/assets/screenshots/condense-pipeline.png -->
+[![Condense Pipeline Canvas showing the six deployed R3GE Integrity components, from the Telematics Simulator to the dashboard output](docs/assets/screenshots/condense-pipeline.png)](docs/assets/screenshots/condense-pipeline.png)
 
 ## Experimentation
 
@@ -94,6 +92,6 @@ In a second terminal, run `npm ci --prefix dashboard/frontend` and `npm run dev 
 
 ## Team and license
 
-**Team:** [Add team name and member names]
+**Team members** · Farhan Khan, Affaan Jaweed, and Mohammed Abrar.
 
-**License:** [Pending team approval]
+Released under the [MIT License](LICENSE).

@@ -6,11 +6,11 @@ The review covered the tracked candidate worktree, local branches, their availab
 
 The only environment files found in tracked history were the root `.env.example` and the removed simulator’s `.env.example`. Both use placeholders. The real root `.env` is Git-ignored. The screenshots were captured in a fresh browser context from the unauthenticated public replay and inspected visually for credentials and private workspace details. The sanitized replay and evaluation data retain synthetic positions, pseudonymous vehicle IDs, event timestamps and topic/partition/offset references used to preserve joins.
 
-The review found no evidence of leaked credentials in the inspected material. It cannot cover deleted remote-only objects, unpublished workspaces, or credentials that scanners cannot recognize. Repeat the check when adding the Condense screenshot and before changing repository visibility. Review the screenshot for visible credentials, private configuration and unrelated workspace details.
+The review found no evidence of leaked credentials in the inspected material. It cannot cover deleted remote-only objects, unpublished workspaces, or credentials that scanners cannot recognize. The team-supplied Condense screenshot was reviewed visually. It shows the deployed topology and component status, with no visible credentials or private settings. Repeat the audit before changing repository visibility.
 
 ## Open-source license
 
-The repository has no project license file. **MIT is a recommendation pending team confirmation.** Obtain the team’s approval and confirm the copyright holder before adding a license or publishing the repository for the submission. The dependency licenses apply to their own packages.
+The team approved the [MIT License](../LICENSE) for R3GE Integrity. The dependency licenses apply to their own packages.
 
 ## Third-party visual attribution
 
