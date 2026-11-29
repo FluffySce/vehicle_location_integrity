@@ -1,0 +1,31 @@
+{
+  "format_version": 1,
+  "start_event_epoch": 1795934546,
+  "event_count": 600,
+  "duration_s": 599,
+  "vehicles": [
+    "20101090",
+    "20101091",
+    "20101092",
+    "20101093",
+    "20101094"
+  ],
+  "labels": {
+    "normal": 460,
+    "freeze": 37,
+    "spoof": 23,
+    "excessive_noise": 31,
+    "dropout": 26,
+    "drift": 23
+  },
+  "withheld": 288,
+  "physics_recovery_states": {
+    "tracking": 329,
+    "collecting": 190,
+    "reanchored": 35,
+    "searching": 46
+  },
+  "selection": "First ten event-time minutes, all captured fusion results, no filtering by outcome",
+  "capture_started_at": "2026-11-29T07:12:26.284260+00:00",
+  "source": "Deployed Condense pipeline; synthetic vehicle telemetry"
+}

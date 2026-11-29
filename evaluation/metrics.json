@@ -1,0 +1,1742 @@
+{
+  "capture": {
+    "started_at": "2026-11-29T07:12:26.284260+00:00",
+    "window_minutes": 30,
+    "topics": {
+      "raw": {
+        "topic": "r3ge_vehicle_telematics",
+        "records": 1800,
+        "invalid_json": 0,
+        "partitions": {
+          "0": {
+            "low": 70,
+            "high": 44052,
+            "start": 42991
+          },
+          "1": {
+            "low": 57,
+            "high": 29368,
+            "start": 28629
+          }
+        }
+      },
+      "enriched": {
+        "topic": "r3ge_enriched_telemetry",
+        "records": 1800,
+        "invalid_json": 0,
+        "partitions": {
+          "0": {
+            "low": 0,
+            "high": 14802,
+            "start": 14448
+          },
+          "1": {
+            "low": 0,
+            "high": 58487,
+            "start": 57041
+          }
+        }
+      },
+      "truth": {
+        "topic": "r3ge_ground_truth",
+        "records": 1800,
+        "invalid_json": 0,
+        "partitions": {
+          "0": {
+            "low": 0,
+            "high": 14802,
+            "start": 14448
+          },
+          "1": {
+            "low": 0,
+            "high": 58487,
+            "start": 57041
+          }
+        }
+      },
+      "physics": {
+        "topic": "r3ge_physics_results",
+        "records": 1800,
+        "invalid_json": 0,
+        "partitions": {
+          "0": {
+            "low": 0,
+            "high": 14802,
+            "start": 14448
+          },
+          "1": {
+            "low": 0,
+            "high": 58487,
+            "start": 57041
+          }
+        }
+      },
+      "ml": {
+        "topic": "r3ge_ml_results",
+        "records": 1800,
+        "invalid_json": 0,
+        "partitions": {
+          "0": {
+            "low": 0,
+            "high": 14802,
+            "start": 14448
+          },
+          "1": {
+            "low": 0,
+            "high": 58487,
+            "start": 57041
+          }
+        }
+      },
+      "fusion": {
+        "topic": "r3ge_fusion_results",
+        "records": 1800,
+        "invalid_json": 0,
+        "partitions": {
+          "0": {
+            "low": 0,
+            "high": 18037,
+            "start": 17683
+          },
+          "1": {
+            "low": 0,
+            "high": 59613,
+            "start": 58167
+          }
+        }
+      }
+    },
+    "unfinished_partitions": [],
+    "finished_at": "2026-11-29T07:12:28.135709+00:00",
+    "capture_seconds": 1.851449
+  },
+  "audit": {
+    "raw": {
+      "duplicates": 0,
+      "schema_invalid": 0,
+      "conflicting_ids": 0,
+      "distinct_valid_ids": 1800,
+      "not_in_six_stream_intersection": 0,
+      "per_vehicle": {
+        "20101090": 373,
+        "20101092": 366,
+        "20101091": 361,
+        "20101093": 346,
+        "20101094": 354
+      }
+    },
+    "enriched": {
+      "duplicates": 0,
+      "schema_invalid": 0,
+      "conflicting_ids": 0,
+      "distinct_valid_ids": 1800,
+      "not_in_six_stream_intersection": 0,
+      "per_vehicle": {
+        "20101094": 354,
+        "20101091": 361,
+        "20101090": 373,
+        "20101093": 346,
+        "20101092": 366
+      }
+    },
+    "truth": {
+      "duplicates": 0,
+      "schema_invalid": 0,
+      "conflicting_ids": 0,
+      "distinct_valid_ids": 1800,
+      "not_in_six_stream_intersection": 0,
+      "per_vehicle": {
+        "20101094": 354,
+        "20101091": 361,
+        "20101090": 373,
+        "20101093": 346,
+        "20101092": 366
+      }
+    },
+    "physics": {
+      "duplicates": 0,
+      "schema_invalid": 0,
+      "conflicting_ids": 0,
+      "distinct_valid_ids": 1800,
+      "not_in_six_stream_intersection": 0,
+      "per_vehicle": {
+        "20101094": 354,
+        "20101091": 361,
+        "20101090": 373,
+        "20101093": 346,
+        "20101092": 366
+      }
+    },
+    "ml": {
+      "duplicates": 0,
+      "schema_invalid": 0,
+      "conflicting_ids": 0,
+      "distinct_valid_ids": 1800,
+      "not_in_six_stream_intersection": 0,
+      "per_vehicle": {
+        "20101094": 354,
+        "20101091": 361,
+        "20101090": 373,
+        "20101093": 346,
+        "20101092": 366
+      }
+    },
+    "fusion": {
+      "kafka_timestamp_type_1": 1800,
+      "duplicates": 0,
+      "schema_invalid": 0,
+      "conflicting_ids": 0,
+      "distinct_valid_ids": 1800,
+      "not_in_six_stream_intersection": 0,
+      "per_vehicle": {
+        "20101091": 361,
+        "20101090": 373,
+        "20101093": 346,
+        "20101092": 366,
+        "20101094": 354
+      }
+    }
+  },
+  "identity_conflicts": 0,
+  "aligned": 1800,
+  "detector_cohort": 1469,
+  "excluded_by_detector": {
+    "Physics": 0,
+    "Isolation Forest": 2,
+    "Autoencoder": 2,
+    "Combined ML": 2,
+    "Fusion": 331
+  },
+  "detector_cohort_by_category": {
+    "normal": 1076,
+    "freeze": 95,
+    "spoof": 57,
+    "excessive_noise": 76,
+    "dropout": 76,
+    "drift": 89
+  },
+  "deployed_alarm_flag_cohort": 1798,
+  "deployed_alarm_flag_comparison": {
+    "Physics": {
+      "precision": 0.38799076212471134,
+      "recall": 0.8057553956834532,
+      "f1": 0.5237724084177708,
+      "fpr": 0.38377986965966693,
+      "confusion": {
+        "tn": 851,
+        "fp": 530,
+        "fn": 81,
+        "tp": 336
+      },
+      "episodes": 0,
+      "episodes_detected": 0,
+      "latency_s": {
+        "n": 0,
+        "mean": null,
+        "rmse": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    "Isolation Forest": {
+      "precision": 0.6486486486486487,
+      "recall": 0.5179856115107914,
+      "f1": 0.576,
+      "fpr": 0.08472121650977553,
+      "confusion": {
+        "tn": 1264,
+        "fp": 117,
+        "fn": 201,
+        "tp": 216
+      },
+      "episodes": 0,
+      "episodes_detected": 0,
+      "latency_s": {
+        "n": 0,
+        "mean": null,
+        "rmse": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    "Autoencoder": {
+      "precision": 0.6648501362397821,
+      "recall": 0.5851318944844125,
+      "f1": 0.6224489795918368,
+      "fpr": 0.0890658942795076,
+      "confusion": {
+        "tn": 1258,
+        "fp": 123,
+        "fn": 173,
+        "tp": 244
+      },
+      "episodes": 0,
+      "episodes_detected": 0,
+      "latency_s": {
+        "n": 0,
+        "mean": null,
+        "rmse": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    "Combined ML": {
+      "precision": 0.7077294685990339,
+      "recall": 0.7026378896882494,
+      "f1": 0.7051744885679904,
+      "fpr": 0.08761766835626358,
+      "confusion": {
+        "tn": 1260,
+        "fp": 121,
+        "fn": 124,
+        "tp": 293
+      },
+      "episodes": 0,
+      "episodes_detected": 0,
+      "latency_s": {
+        "n": 0,
+        "mean": null,
+        "rmse": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    "Fusion": {
+      "precision": 0.7013274336283186,
+      "recall": 0.7601918465227818,
+      "f1": 0.7295742232451093,
+      "fpr": 0.09775524981897175,
+      "confusion": {
+        "tn": 1246,
+        "fp": 135,
+        "fn": 100,
+        "tp": 317
+      },
+      "episodes": 0,
+      "episodes_detected": 0,
+      "latency_s": {
+        "n": 0,
+        "mean": null,
+        "rmse": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    }
+  },
+  "missing_evidence": {
+    "ml_warmup": 2,
+    "fusion_unknown": 331
+  },
+  "excluded_from_direct_comparison": 331,
+  "vehicles": {
+    "20101091": 361,
+    "20101090": 373,
+    "20101093": 346,
+    "20101094": 354,
+    "20101092": 366
+  },
+  "anomaly_counts": {
+    "normal": 1383,
+    "freeze": 95,
+    "spoof": 64,
+    "excessive_noise": 76,
+    "dropout": 76,
+    "drift": 106
+  },
+  "event_time": [
+    1795934546,
+    1795936346
+  ],
+  "observed_event_span_s": 1800,
+  "aligned_events_per_second": 1.0,
+  "detection": {
+    "Physics": {
+      "precision": 0.5810055865921788,
+      "recall": 0.7938931297709924,
+      "f1": 0.6709677419354839,
+      "fpr": 0.20910780669144982,
+      "confusion": {
+        "tn": 851,
+        "fp": 225,
+        "fn": 81,
+        "tp": 312
+      },
+      "episodes": 92,
+      "episodes_detected": 84,
+      "latency_s": {
+        "n": 84,
+        "mean": 1.1428571428571428,
+        "rmse": 4.00594795867583,
+        "median": 0.0,
+        "p95": 10.55,
+        "max": 24
+      },
+      "categories": {
+        "normal": {
+          "flagged": 225,
+          "events": 1076,
+          "episodes": 0,
+          "episodes_detected": 0,
+          "latency_s": {
+            "n": 0,
+            "mean": null,
+            "rmse": null,
+            "median": null,
+            "p95": null,
+            "max": null
+          }
+        },
+        "drift": {
+          "flagged": 34,
+          "events": 89,
+          "episodes": 12,
+          "episodes_detected": 4,
+          "latency_s": {
+            "n": 4,
+            "mean": 14.75,
+            "rmse": 15.88238017426859,
+            "median": 13.5,
+            "p95": 22.65,
+            "max": 24
+          }
+        },
+        "spoof": {
+          "flagged": 53,
+          "events": 57,
+          "episodes": 16,
+          "episodes_detected": 16,
+          "latency_s": {
+            "n": 16,
+            "mean": 0,
+            "rmse": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0
+          }
+        },
+        "freeze": {
+          "flagged": 91,
+          "events": 95,
+          "episodes": 25,
+          "episodes_detected": 25,
+          "latency_s": {
+            "n": 25,
+            "mean": 0.44,
+            "rmse": 2.2,
+            "median": 0,
+            "p95": 0.0,
+            "max": 11
+          }
+        },
+        "excessive_noise": {
+          "flagged": 58,
+          "events": 76,
+          "episodes": 18,
+          "episodes_detected": 18,
+          "latency_s": {
+            "n": 18,
+            "mean": 1.4444444444444444,
+            "rmse": 3.48010216963685,
+            "median": 0.0,
+            "p95": 6.2,
+            "max": 13
+          }
+        },
+        "dropout": {
+          "flagged": 76,
+          "events": 76,
+          "episodes": 21,
+          "episodes_detected": 21,
+          "latency_s": {
+            "n": 21,
+            "mean": 0,
+            "rmse": 0.0,
+            "median": 0,
+            "p95": 0.0,
+            "max": 0
+          }
+        }
+      }
+    },
+    "Isolation Forest": {
+      "precision": 0.6486486486486487,
+      "recall": 0.549618320610687,
+      "f1": 0.5950413223140496,
+      "fpr": 0.1087360594795539,
+      "confusion": {
+        "tn": 959,
+        "fp": 117,
+        "fn": 177,
+        "tp": 216
+      },
+      "episodes": 92,
+      "episodes_detected": 60,
+      "latency_s": {
+        "n": 60,
+        "mean": 1.6,
+        "rmse": 3.6742346141747673,
+        "median": 0.0,
+        "p95": 8.1,
+        "max": 15
+      },
+      "categories": {
+        "normal": {
+          "flagged": 117,
+          "events": 1076,
+          "episodes": 0,
+          "episodes_detected": 0,
+          "latency_s": {
+            "n": 0,
+            "mean": null,
+            "rmse": null,
+            "median": null,
+            "p95": null,
+            "max": null
+          }
+        },
+        "drift": {
+          "flagged": 34,
+          "events": 89,
+          "episodes": 12,
+          "episodes_detected": 6,
+          "latency_s": {
+            "n": 6,
+            "mean": 8,
+            "rmse": 9.146948489341495,
+            "median": 8.0,
+            "p95": 13.75,
+            "max": 15
+          }
+        },
+        "spoof": {
+          "flagged": 40,
+          "events": 57,
+          "episodes": 16,
+          "episodes_detected": 16,
+          "latency_s": {
+            "n": 16,
+            "mean": 0,
+            "rmse": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0
+          }
+        },
+        "freeze": {
+          "flagged": 77,
+          "events": 95,
+          "episodes": 25,
+          "episodes_detected": 21,
+          "latency_s": {
+            "n": 21,
+            "mean": 0.5714285714285714,
+            "rmse": 1.5430334996209192,
+            "median": 0,
+            "p95": 3.0,
+            "max": 6
+          }
+        },
+        "excessive_noise": {
+          "flagged": 65,
+          "events": 76,
+          "episodes": 18,
+          "episodes_detected": 17,
+          "latency_s": {
+            "n": 17,
+            "mean": 2.1176470588235294,
+            "rmse": 3.8956989858349287,
+            "median": 0,
+            "p95": 8.4,
+            "max": 10
+          }
+        },
+        "dropout": {
+          "flagged": 0,
+          "events": 76,
+          "episodes": 21,
+          "episodes_detected": 0,
+          "latency_s": {
+            "n": 0,
+            "mean": null,
+            "rmse": null,
+            "median": null,
+            "p95": null,
+            "max": null
+          }
+        }
+      }
+    },
+    "Autoencoder": {
+      "precision": 0.7031700288184438,
+      "recall": 0.6208651399491094,
+      "f1": 0.6594594594594595,
+      "fpr": 0.09572490706319703,
+      "confusion": {
+        "tn": 973,
+        "fp": 103,
+        "fn": 149,
+        "tp": 244
+      },
+      "episodes": 92,
+      "episodes_detected": 76,
+      "latency_s": {
+        "n": 76,
+        "mean": 1.3289473684210527,
+        "rmse": 3.8302810120902286,
+        "median": 0.0,
+        "p95": 11.0,
+        "max": 16
+      },
+      "categories": {
+        "normal": {
+          "flagged": 103,
+          "events": 1076,
+          "episodes": 0,
+          "episodes_detected": 0,
+          "latency_s": {
+            "n": 0,
+            "mean": null,
+            "rmse": null,
+            "median": null,
+            "p95": null,
+            "max": null
+          }
+        },
+        "drift": {
+          "flagged": 1,
+          "events": 89,
+          "episodes": 12,
+          "episodes_detected": 1,
+          "latency_s": {
+            "n": 1,
+            "mean": 0,
+            "rmse": 0.0,
+            "median": 0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        "spoof": {
+          "flagged": 40,
+          "events": 57,
+          "episodes": 16,
+          "episodes_detected": 14,
+          "latency_s": {
+            "n": 14,
+            "mean": 0.35714285714285715,
+            "rmse": 1.3363062095621219,
+            "median": 0.0,
+            "p95": 1.75,
+            "max": 5
+          }
+        },
+        "freeze": {
+          "flagged": 91,
+          "events": 95,
+          "episodes": 25,
+          "episodes_detected": 25,
+          "latency_s": {
+            "n": 25,
+            "mean": 0.44,
+            "rmse": 2.2,
+            "median": 0,
+            "p95": 0.0,
+            "max": 11
+          }
+        },
+        "excessive_noise": {
+          "flagged": 36,
+          "events": 76,
+          "episodes": 18,
+          "episodes_detected": 15,
+          "latency_s": {
+            "n": 15,
+            "mean": 5.666666666666667,
+            "rmse": 8.037412518964047,
+            "median": 3,
+            "p95": 15.3,
+            "max": 16
+          }
+        },
+        "dropout": {
+          "flagged": 76,
+          "events": 76,
+          "episodes": 21,
+          "episodes_detected": 21,
+          "latency_s": {
+            "n": 21,
+            "mean": 0,
+            "rmse": 0.0,
+            "median": 0,
+            "p95": 0.0,
+            "max": 0
+          }
+        }
+      }
+    },
+    "Combined ML": {
+      "precision": 0.7077294685990339,
+      "recall": 0.7455470737913485,
+      "f1": 0.7261462205700124,
+      "fpr": 0.11245353159851301,
+      "confusion": {
+        "tn": 955,
+        "fp": 121,
+        "fn": 100,
+        "tp": 293
+      },
+      "episodes": 92,
+      "episodes_detected": 81,
+      "latency_s": {
+        "n": 81,
+        "mean": 1.1111111111111112,
+        "rmse": 3.0912061651652345,
+        "median": 0,
+        "p95": 8.0,
+        "max": 15
+      },
+      "categories": {
+        "normal": {
+          "flagged": 121,
+          "events": 1076,
+          "episodes": 0,
+          "episodes_detected": 0,
+          "latency_s": {
+            "n": 0,
+            "mean": null,
+            "rmse": null,
+            "median": null,
+            "p95": null,
+            "max": null
+          }
+        },
+        "drift": {
+          "flagged": 34,
+          "events": 89,
+          "episodes": 12,
+          "episodes_detected": 6,
+          "latency_s": {
+            "n": 6,
+            "mean": 8,
+            "rmse": 9.146948489341495,
+            "median": 8.0,
+            "p95": 13.75,
+            "max": 15
+          }
+        },
+        "spoof": {
+          "flagged": 40,
+          "events": 57,
+          "episodes": 16,
+          "episodes_detected": 16,
+          "latency_s": {
+            "n": 16,
+            "mean": 0,
+            "rmse": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0
+          }
+        },
+        "freeze": {
+          "flagged": 78,
+          "events": 95,
+          "episodes": 25,
+          "episodes_detected": 21,
+          "latency_s": {
+            "n": 21,
+            "mean": 0.2857142857142857,
+            "rmse": 0.816496580927726,
+            "median": 0,
+            "p95": 2.0,
+            "max": 3
+          }
+        },
+        "excessive_noise": {
+          "flagged": 65,
+          "events": 76,
+          "episodes": 18,
+          "episodes_detected": 17,
+          "latency_s": {
+            "n": 17,
+            "mean": 2.1176470588235294,
+            "rmse": 3.8956989858349287,
+            "median": 0,
+            "p95": 8.4,
+            "max": 10
+          }
+        },
+        "dropout": {
+          "flagged": 76,
+          "events": 76,
+          "episodes": 21,
+          "episodes_detected": 21,
+          "latency_s": {
+            "n": 21,
+            "mean": 0,
+            "rmse": 0.0,
+            "median": 0,
+            "p95": 0.0,
+            "max": 0
+          }
+        }
+      }
+    },
+    "Fusion": {
+      "precision": 0.7013274336283186,
+      "recall": 0.806615776081425,
+      "f1": 0.7502958579881657,
+      "fpr": 0.12546468401486988,
+      "confusion": {
+        "tn": 941,
+        "fp": 135,
+        "fn": 76,
+        "tp": 317
+      },
+      "episodes": 92,
+      "episodes_detected": 85,
+      "latency_s": {
+        "n": 85,
+        "mean": 0.9647058823529412,
+        "rmse": 3.013694234851384,
+        "median": 0,
+        "p95": 8.0,
+        "max": 15
+      },
+      "categories": {
+        "normal": {
+          "flagged": 135,
+          "events": 1076,
+          "episodes": 0,
+          "episodes_detected": 0,
+          "latency_s": {
+            "n": 0,
+            "mean": null,
+            "rmse": null,
+            "median": null,
+            "p95": null,
+            "max": null
+          }
+        },
+        "drift": {
+          "flagged": 34,
+          "events": 89,
+          "episodes": 12,
+          "episodes_detected": 6,
+          "latency_s": {
+            "n": 6,
+            "mean": 8,
+            "rmse": 9.146948489341495,
+            "median": 8.0,
+            "p95": 13.75,
+            "max": 15
+          }
+        },
+        "spoof": {
+          "flagged": 50,
+          "events": 57,
+          "episodes": 16,
+          "episodes_detected": 16,
+          "latency_s": {
+            "n": 16,
+            "mean": 0,
+            "rmse": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0
+          }
+        },
+        "freeze": {
+          "flagged": 90,
+          "events": 95,
+          "episodes": 25,
+          "episodes_detected": 25,
+          "latency_s": {
+            "n": 25,
+            "mean": 0.44,
+            "rmse": 2.2,
+            "median": 0,
+            "p95": 0.0,
+            "max": 11
+          }
+        },
+        "excessive_noise": {
+          "flagged": 67,
+          "events": 76,
+          "episodes": 18,
+          "episodes_detected": 17,
+          "latency_s": {
+            "n": 17,
+            "mean": 1.3529411764705883,
+            "rmse": 2.960524595802734,
+            "median": 0,
+            "p95": 6.0,
+            "max": 10
+          }
+        },
+        "dropout": {
+          "flagged": 76,
+          "events": 76,
+          "episodes": 21,
+          "episodes_detected": 21,
+          "latency_s": {
+            "n": 21,
+            "mean": 0,
+            "rmse": 0.0,
+            "median": 0,
+            "p95": 0.0,
+            "max": 0
+          }
+        }
+      }
+    }
+  },
+  "localization": {
+    "overall": {
+      "events": 1800,
+      "common_events": 921,
+      "independent": {
+        "Raw GPS": {
+          "n": 1724,
+          "mean": 21.435748392586124,
+          "rmse": 57.424026650439046,
+          "median": 4.178148301970625,
+          "p95": 148.89611390449812,
+          "max": 543.501186110368,
+          "coverage": 0.9577777777777777
+        },
+        "Physics": {
+          "n": 1800,
+          "mean": 34.92358401592461,
+          "rmse": 73.9494749616507,
+          "median": 5.451395101879868,
+          "p95": 153.07236900356443,
+          "max": 747.1111105759337,
+          "coverage": 1.0
+        },
+        "Fusion": {
+          "n": 954,
+          "mean": 5.6491076494229775,
+          "rmse": 14.374149636621864,
+          "median": 3.209505872096629,
+          "p95": 15.380555881875713,
+          "max": 154.436863819984,
+          "coverage": 0.53
+        }
+      },
+      "common": {
+        "Raw GPS": {
+          "n": 921,
+          "mean": 13.956918234989384,
+          "rmse": 37.5566083371174,
+          "median": 4.019586443945317,
+          "p95": 81.04172645465742,
+          "max": 232.93610880951127,
+          "coverage": 1.0
+        },
+        "Physics": {
+          "n": 921,
+          "mean": 5.605009321110279,
+          "rmse": 14.533894413266411,
+          "median": 3.110337476910535,
+          "p95": 11.844980800215405,
+          "max": 154.436863819984,
+          "coverage": 1.0
+        },
+        "Fusion": {
+          "n": 921,
+          "mean": 5.586468835791993,
+          "rmse": 14.510022741009967,
+          "median": 3.121369269700442,
+          "p95": 11.615255192671418,
+          "max": 154.436863819984,
+          "coverage": 1.0
+        }
+      }
+    },
+    "categories": {
+      "normal": {
+        "events": 1383,
+        "common_events": 787,
+        "independent": {
+          "Raw GPS": {
+            "n": 1383,
+            "mean": 3.776130925068041,
+            "rmse": 4.276258322507087,
+            "median": 3.5884430405175727,
+            "p95": 7.4279984297393895,
+            "max": 11.051958862006584,
+            "coverage": 1.0
+          },
+          "Physics": {
+            "n": 1383,
+            "mean": 33.373787498850774,
+            "rmse": 75.56706872479589,
+            "median": 4.654276975032588,
+            "p95": 154.32433345156477,
+            "max": 747.1111105759337,
+            "coverage": 1.0
+          },
+          "Fusion": {
+            "n": 787,
+            "mean": 3.937090644841748,
+            "rmse": 9.979183142568113,
+            "median": 2.9130033960173827,
+            "p95": 6.842152944111163,
+            "max": 153.02394820411186,
+            "coverage": 0.5690527838033261
+          }
+        },
+        "common": {
+          "Raw GPS": {
+            "n": 787,
+            "mean": 3.822757322041194,
+            "rmse": 4.332107163719638,
+            "median": 3.629909278189666,
+            "p95": 7.555009994326818,
+            "max": 10.99519252162392,
+            "coverage": 1.0
+          },
+          "Physics": {
+            "n": 787,
+            "mean": 3.832827003602936,
+            "rmse": 9.530625956355136,
+            "median": 2.8858748219308747,
+            "p95": 6.842152944111163,
+            "max": 153.02394820411186,
+            "coverage": 1.0
+          },
+          "Fusion": {
+            "n": 787,
+            "mean": 3.937090644841748,
+            "rmse": 9.979183142568113,
+            "median": 2.9130033960173827,
+            "p95": 6.842152944111163,
+            "max": 153.02394820411186,
+            "coverage": 1.0
+          }
+        }
+      },
+      "drift": {
+        "events": 106,
+        "common_events": 43,
+        "independent": {
+          "Raw GPS": {
+            "n": 106,
+            "mean": 31.808179663363756,
+            "rmse": 40.05563238995541,
+            "median": 29.128194580175503,
+            "p95": 74.00125944904991,
+            "max": 79.98989078249166,
+            "coverage": 1.0
+          },
+          "Physics": {
+            "n": 106,
+            "mean": 56.71579795539811,
+            "rmse": 75.65865562461258,
+            "median": 33.69207051738135,
+            "p95": 142.31571137433824,
+            "max": 166.99601995522016,
+            "coverage": 1.0
+          },
+          "Fusion": {
+            "n": 43,
+            "mean": 18.529167368036926,
+            "rmse": 26.602092085821784,
+            "median": 10.130183948687696,
+            "p95": 49.07351442420248,
+            "max": 79.87182334408884,
+            "coverage": 0.4056603773584906
+          }
+        },
+        "common": {
+          "Raw GPS": {
+            "n": 43,
+            "mean": 22.043463867432997,
+            "rmse": 29.873036123047694,
+            "median": 15.093163407881962,
+            "p95": 69.03973902297716,
+            "max": 79.98989078249166,
+            "coverage": 1.0
+          },
+          "Physics": {
+            "n": 43,
+            "mean": 19.747434366080498,
+            "rmse": 28.084688494433216,
+            "median": 11.391606381658432,
+            "p95": 66.83104167965271,
+            "max": 79.87182334408884,
+            "coverage": 1.0
+          },
+          "Fusion": {
+            "n": 43,
+            "mean": 18.529167368036926,
+            "rmse": 26.602092085821784,
+            "median": 10.130183948687696,
+            "p95": 49.07351442420248,
+            "max": 79.87182334408884,
+            "coverage": 1.0
+          }
+        }
+      },
+      "spoof": {
+        "events": 64,
+        "common_events": 28,
+        "independent": {
+          "Raw GPS": {
+            "n": 64,
+            "mean": 149.74387752131938,
+            "rmse": 149.76587971963082,
+            "median": 149.64955831007904,
+            "p95": 154.2372795470621,
+            "max": 155.35387095059053,
+            "coverage": 1.0
+          },
+          "Physics": {
+            "n": 64,
+            "mean": 43.21799490080673,
+            "rmse": 87.02992784595006,
+            "median": 8.588507345466486,
+            "p95": 152.31432958723695,
+            "max": 384.2379996091842,
+            "coverage": 1.0
+          },
+          "Fusion": {
+            "n": 28,
+            "mean": 22.06397132708315,
+            "rmse": 50.854850736845734,
+            "median": 4.453160209842165,
+            "p95": 151.53996618226228,
+            "max": 154.436863819984,
+            "coverage": 0.4375
+          }
+        },
+        "common": {
+          "Raw GPS": {
+            "n": 28,
+            "mean": 150.11478928527652,
+            "rmse": 150.13121858627153,
+            "median": 149.9538189774379,
+            "p95": 153.9959123762046,
+            "max": 155.35387095059053,
+            "coverage": 1.0
+          },
+          "Physics": {
+            "n": 28,
+            "mean": 22.06397132708315,
+            "rmse": 50.854850736845734,
+            "median": 4.453160209842165,
+            "p95": 151.53996618226228,
+            "max": 154.436863819984,
+            "coverage": 1.0
+          },
+          "Fusion": {
+            "n": 28,
+            "mean": 22.06397132708315,
+            "rmse": 50.854850736845734,
+            "median": 4.453160209842165,
+            "p95": 151.53996618226228,
+            "max": 154.436863819984,
+            "coverage": 1.0
+          }
+        }
+      },
+      "freeze": {
+        "events": 95,
+        "common_events": 31,
+        "independent": {
+          "Raw GPS": {
+            "n": 95,
+            "mean": 159.20671270191886,
+            "rmse": 200.995807204265,
+            "median": 141.69809674701688,
+            "p95": 368.1598502129849,
+            "max": 543.501186110368,
+            "coverage": 1.0
+          },
+          "Physics": {
+            "n": 95,
+            "mean": 39.07100854460992,
+            "rmse": 73.14007103207565,
+            "median": 6.185692484709247,
+            "p95": 209.69321435136322,
+            "max": 212.77083072938024,
+            "coverage": 1.0
+          },
+          "Fusion": {
+            "n": 31,
+            "mean": 6.125535352710895,
+            "rmse": 9.161329474469945,
+            "median": 4.37513565453903,
+            "p95": 20.5203711903793,
+            "max": 31.776087091395876,
+            "coverage": 0.3263157894736842
+          }
+        },
+        "common": {
+          "Raw GPS": {
+            "n": 31,
+            "mean": 102.72878060607187,
+            "rmse": 130.63051670660695,
+            "median": 82.20057804459843,
+            "p95": 219.6387458544606,
+            "max": 232.93610880951127,
+            "coverage": 1.0
+          },
+          "Physics": {
+            "n": 31,
+            "mean": 6.125535352710895,
+            "rmse": 9.161329474469945,
+            "median": 4.37513565453903,
+            "p95": 20.5203711903793,
+            "max": 31.776087091395876,
+            "coverage": 1.0
+          },
+          "Fusion": {
+            "n": 31,
+            "mean": 6.125535352710895,
+            "rmse": 9.161329474469945,
+            "median": 4.37513565453903,
+            "p95": 20.5203711903793,
+            "max": 31.776087091395876,
+            "coverage": 1.0
+          }
+        }
+      },
+      "excessive_noise": {
+        "events": 76,
+        "common_events": 32,
+        "independent": {
+          "Raw GPS": {
+            "n": 76,
+            "mean": 48.06484535639589,
+            "rmse": 53.32583994344809,
+            "median": 48.850488310047766,
+            "p95": 85.71357248951865,
+            "max": 100.13514475633599,
+            "coverage": 1.0
+          },
+          "Physics": {
+            "n": 76,
+            "mean": 22.1300832630969,
+            "rmse": 31.16830612804552,
+            "median": 17.19546520291362,
+            "p95": 51.427829671578955,
+            "max": 140.84095250816188,
+            "coverage": 1.0
+          },
+          "Fusion": {
+            "n": 32,
+            "mean": 13.819077198625495,
+            "rmse": 17.75670459154216,
+            "median": 9.107120478768202,
+            "p95": 31.559268881974344,
+            "max": 31.912411086993114,
+            "coverage": 0.42105263157894735
+          }
+        },
+        "common": {
+          "Raw GPS": {
+            "n": 32,
+            "mean": 47.19176365322544,
+            "rmse": 51.789700924938366,
+            "median": 47.045392625427546,
+            "p95": 83.48610128871978,
+            "max": 94.6934250777729,
+            "coverage": 1.0
+          },
+          "Physics": {
+            "n": 32,
+            "mean": 15.2798831897884,
+            "rmse": 21.012678659595885,
+            "median": 9.107120478768202,
+            "p95": 45.55920809472178,
+            "max": 50.34488365988117,
+            "coverage": 1.0
+          },
+          "Fusion": {
+            "n": 32,
+            "mean": 13.819077198625495,
+            "rmse": 17.75670459154216,
+            "median": 9.107120478768202,
+            "p95": 31.559268881974344,
+            "max": 31.912411086993114,
+            "coverage": 1.0
+          }
+        }
+      },
+      "dropout": {
+        "events": 76,
+        "common_events": 0,
+        "independent": {
+          "Raw GPS": {
+            "n": 0,
+            "mean": null,
+            "rmse": null,
+            "median": null,
+            "p95": null,
+            "max": null,
+            "coverage": 0.0
+          },
+          "Physics": {
+            "n": 76,
+            "mean": 33.355851593375455,
+            "rmse": 59.86143939280271,
+            "median": 10.34044368851428,
+            "p95": 146.52934925176731,
+            "max": 176.6874965336217,
+            "coverage": 1.0
+          },
+          "Fusion": {
+            "n": 33,
+            "mean": 7.397299993487739,
+            "rmse": 9.853154685252173,
+            "median": 5.708184592087778,
+            "p95": 20.22315401416311,
+            "max": 25.92480286803862,
+            "coverage": 0.4342105263157895
+          }
+        },
+        "common": {
+          "Raw GPS": {
+            "n": 0,
+            "mean": null,
+            "rmse": null,
+            "median": null,
+            "p95": null,
+            "max": null,
+            "coverage": null
+          },
+          "Physics": {
+            "n": 0,
+            "mean": null,
+            "rmse": null,
+            "median": null,
+            "p95": null,
+            "max": null,
+            "coverage": null
+          },
+          "Fusion": {
+            "n": 0,
+            "mean": null,
+            "rmse": null,
+            "median": null,
+            "p95": null,
+            "max": null,
+            "coverage": null
+          }
+        }
+      }
+    },
+    "phases": {
+      "startup": {
+        "events": 0,
+        "common_events": 0,
+        "independent": {
+          "Raw GPS": {
+            "n": 0,
+            "mean": null,
+            "rmse": null,
+            "median": null,
+            "p95": null,
+            "max": null,
+            "coverage": null
+          },
+          "Physics": {
+            "n": 0,
+            "mean": null,
+            "rmse": null,
+            "median": null,
+            "p95": null,
+            "max": null,
+            "coverage": null
+          },
+          "Fusion": {
+            "n": 0,
+            "mean": null,
+            "rmse": null,
+            "median": null,
+            "p95": null,
+            "max": null,
+            "coverage": null
+          }
+        },
+        "common": {
+          "Raw GPS": {
+            "n": 0,
+            "mean": null,
+            "rmse": null,
+            "median": null,
+            "p95": null,
+            "max": null,
+            "coverage": null
+          },
+          "Physics": {
+            "n": 0,
+            "mean": null,
+            "rmse": null,
+            "median": null,
+            "p95": null,
+            "max": null,
+            "coverage": null
+          },
+          "Fusion": {
+            "n": 0,
+            "mean": null,
+            "rmse": null,
+            "median": null,
+            "p95": null,
+            "max": null,
+            "coverage": null
+          }
+        }
+      },
+      "recovery": {
+        "events": 787,
+        "common_events": 78,
+        "independent": {
+          "Raw GPS": {
+            "n": 746,
+            "mean": 26.983082779204818,
+            "rmse": 72.69554208367053,
+            "median": 4.190427833964998,
+            "p95": 151.16590344420848,
+            "max": 543.501186110368,
+            "coverage": 0.9479034307496823
+          },
+          "Physics": {
+            "n": 787,
+            "mean": 68.82306440342751,
+            "rmse": 109.0200431898296,
+            "median": 41.98600200648662,
+            "p95": 187.41724095709793,
+            "max": 747.1111105759337,
+            "coverage": 1.0
+          },
+          "Fusion": {
+            "n": 78,
+            "mean": 8.404560415506433,
+            "rmse": 25.2600259803123,
+            "median": 4.104665347266527,
+            "p95": 9.17200749864081,
+            "max": 154.436863819984,
+            "coverage": 0.09911054637865312
+          }
+        },
+        "common": {
+          "Raw GPS": {
+            "n": 78,
+            "mean": 8.472053706014767,
+            "rmse": 25.270681889280105,
+            "median": 4.2395471515524195,
+            "p95": 9.17200749864081,
+            "max": 154.436863819984,
+            "coverage": 1.0
+          },
+          "Physics": {
+            "n": 78,
+            "mean": 8.404560415506433,
+            "rmse": 25.2600259803123,
+            "median": 4.104665347266527,
+            "p95": 9.17200749864081,
+            "max": 154.436863819984,
+            "coverage": 1.0
+          },
+          "Fusion": {
+            "n": 78,
+            "mean": 8.404560415506433,
+            "rmse": 25.2600259803123,
+            "median": 4.104665347266527,
+            "p95": 9.17200749864081,
+            "max": 154.436863819984,
+            "coverage": 1.0
+          }
+        }
+      },
+      "steady_state": {
+        "events": 1013,
+        "common_events": 843,
+        "independent": {
+          "Raw GPS": {
+            "n": 978,
+            "mean": 17.2043460895007,
+            "rmse": 42.21112171338914,
+            "median": 4.147552434534508,
+            "p95": 135.17237668568163,
+            "max": 322.7934350074279,
+            "coverage": 0.9654491609081934
+          },
+          "Physics": {
+            "n": 1013,
+            "mean": 8.587067663540816,
+            "rmse": 21.98354133335301,
+            "median": 3.2558806637658946,
+            "p95": 42.33204804534488,
+            "max": 184.58550243687358,
+            "coverage": 1.0
+          },
+          "Fusion": {
+            "n": 876,
+            "mean": 5.4037591154566424,
+            "rmse": 12.969161632462473,
+            "median": 3.1096844664661756,
+            "p95": 15.492498387568219,
+            "max": 153.02394820411186,
+            "coverage": 0.8647581441263573
+          }
+        },
+        "common": {
+          "Raw GPS": {
+            "n": 843,
+            "mean": 14.464414597100916,
+            "rmse": 38.49570615714305,
+            "median": 4.011504152751285,
+            "p95": 86.04636128177623,
+            "max": 232.93610880951127,
+            "coverage": 1.0
+          },
+          "Physics": {
+            "n": 843,
+            "mean": 5.345976123764015,
+            "rmse": 13.104978941196663,
+            "median": 3.0467813582627365,
+            "p95": 12.125137476781273,
+            "max": 153.02394820411186,
+            "coverage": 1.0
+          },
+          "Fusion": {
+            "n": 843,
+            "mean": 5.325720148700976,
+            "rmse": 13.076046609625262,
+            "median": 3.0734670744190686,
+            "p95": 11.822008239461006,
+            "max": 153.02394820411186,
+            "coverage": 1.0
+          }
+        }
+      },
+      "unknown": {
+        "events": 0,
+        "common_events": 0,
+        "independent": {
+          "Raw GPS": {
+            "n": 0,
+            "mean": null,
+            "rmse": null,
+            "median": null,
+            "p95": null,
+            "max": null,
+            "coverage": null
+          },
+          "Physics": {
+            "n": 0,
+            "mean": null,
+            "rmse": null,
+            "median": null,
+            "p95": null,
+            "max": null,
+            "coverage": null
+          },
+          "Fusion": {
+            "n": 0,
+            "mean": null,
+            "rmse": null,
+            "median": null,
+            "p95": null,
+            "max": null,
+            "coverage": null
+          }
+        },
+        "common": {
+          "Raw GPS": {
+            "n": 0,
+            "mean": null,
+            "rmse": null,
+            "median": null,
+            "p95": null,
+            "max": null,
+            "coverage": null
+          },
+          "Physics": {
+            "n": 0,
+            "mean": null,
+            "rmse": null,
+            "median": null,
+            "p95": null,
+            "max": null,
+            "coverage": null
+          },
+          "Fusion": {
+            "n": 0,
+            "mean": null,
+            "rmse": null,
+            "median": null,
+            "p95": null,
+            "max": null,
+            "coverage": null
+          }
+        }
+      }
+    }
+  },
+  "recovery": {
+    "fault_episodes_excluded_incomplete_scores": 12,
+    "reanchors_during_anomaly": 5,
+    "completed": 95,
+    "left_censored_reanchors": 3,
+    "open_at_end": 2,
+    "completed_duration_s": {
+      "n": 95,
+      "mean": 35.97894736842105,
+      "rmse": 48.20111376743335,
+      "median": 27,
+      "p95": 100.3,
+      "max": 202
+    },
+    "durations_s": [
+      31,
+      21,
+      37,
+      11,
+      36,
+      26,
+      55,
+      23,
+      61,
+      48,
+      82,
+      11,
+      10,
+      28,
+      10,
+      37,
+      52,
+      41,
+      10,
+      35,
+      20,
+      44,
+      25,
+      8,
+      66,
+      20,
+      15,
+      40,
+      20,
+      48,
+      202,
+      15,
+      28,
+      9,
+      17,
+      58,
+      34,
+      11,
+      37,
+      10,
+      12,
+      20,
+      12,
+      59,
+      115,
+      30,
+      29,
+      20,
+      16,
+      17,
+      9,
+      8,
+      15,
+      49,
+      34,
+      16,
+      14,
+      13,
+      29,
+      32,
+      80,
+      21,
+      29,
+      9,
+      20,
+      37,
+      154,
+      34,
+      33,
+      10,
+      50,
+      11,
+      8,
+      20,
+      19,
+      41,
+      48,
+      94,
+      19,
+      63,
+      27,
+      24,
+      118,
+      57,
+      59,
+      20,
+      130,
+      53,
+      51,
+      25,
+      15,
+      26,
+      31,
+      14,
+      27
+    ],
+    "reanchoring_error_m": {
+      "n": 98,
+      "mean": 8.984422870774207,
+      "rmse": 27.089620375037637,
+      "median": 4.104665347266527,
+      "p95": 9.53057288433998,
+      "max": 154.436863819984
+    },
+    "reanchor_events": 98,
+    "resolved_success_rate": 1.0,
+    "stale": 689,
+    "provisional": 1111,
+    "physics_records": 1800
+  },
+  "fusion": {
+    "records": 1800,
+    "modes": {
+      "combined": 1800
+    },
+    "join_success_rate": 1.0,
+    "withheld_rate": 0.47,
+    "join_status": {
+      "matched": 1800
+    },
+    "withheld": 846,
+    "matched_join_ms": {
+      "n": 1800,
+      "mean": 6.12064,
+      "rmse": 17.681761675240395,
+      "median": 4.796,
+      "p95": 6.38215,
+      "max": 383.055
+    },
+    "degraded_join_ms": {
+      "n": 0,
+      "mean": null,
+      "rmse": null,
+      "median": null,
+      "p95": null,
+      "max": null
+    },
+    "combined_in_aligned": 1800,
+    "end_to_end_latency": "Unmeasured: producer clock alignment and timestamp provenance not verified."
+  }
+}

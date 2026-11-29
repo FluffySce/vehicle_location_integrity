@@ -247,3 +247,7 @@ The backend reads the root `.env` and supports `KAFKA_BOOTSTRAP_SERVERS`, `KAFKA
 The API exposes `GET /health`, `/api/vehicles`, `/api/vehicles/{id}`, `/api/vehicles/{id}/history?seconds=300`, `/api/alerts`, `/api/metrics`, and optionally `/api/evaluation?vehicle_id=...`. `WS /ws/live` sends snapshots containing `vehicles`, `metrics`, and `alerts` on connection and on updates. Clients can send a text ping to request a refreshed snapshot. Times in telemetry are Unix seconds, and `received_at` is the backend receive time. Fleet values describe latest non-stale events, while evaluation and charts describe bounded in-memory histories.
 
 The `deploy/dashboard` branch contains a multi-stage image that installs Python packages from the Tsinghua mirror and serves the compiled frontend through FastAPI. Condense documentation describes an HTTP(S) exposure option for application testing, but production routing and WebSocket support depend on the workspace configuration and should be verified there. [Condense Applications](https://docs.zeliot.in/condense/condense-app-getting-started/applications)
+
+## Phase 8 live evaluation
+
+The [experimental report](evaluation/REPORT.md) contains the final deployed-pipeline capture, detector and localization comparisons, recovery metrics, reproducible figures and a static simulation replay.
