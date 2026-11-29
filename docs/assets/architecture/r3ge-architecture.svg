@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="1010" viewBox="0 0 1540 1010" role="img" aria-labelledby="title description">
+<title id="title">R3GE Integrity system architecture</title>
+<desc id="description">The Condense simulator sends triggers to enrichment. Enriched observations feed independent physics and ML engines. Their outputs join in fusion before the dashboard connector consumes them. A separate simulation truth stream feeds offline evaluation. The recorded subset is served to the public Vercel replay, and local live viewing consumes fusion Kafka events directly.</desc>
+<defs>
+<marker id="stream" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#8B5CF6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="truth" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#BEF264" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="offline" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#A1A1AA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="0" y="0" width="1540" height="1010" rx="0" fill="#0D0D0D" stroke="none"/>
+<text x="50" y="49" fill="#BEF264" font-size="15" font-family="DejaVu Sans" font-weight="700" text-anchor="start">R3GE INTEGRITY</text>
+<text x="50" y="91" fill="#F5F3FA" font-size="36" font-family="DejaVu Sans" font-weight="700" text-anchor="start">From telemetry to an integrity decision</text>
+<text x="52" y="119" fill="#A1A1AA" font-size="16" font-family="DejaVu Sans" font-weight="400" text-anchor="start">Deployment, simulation reference and public replay</text>
+<path d="M888 93 h34" fill="none" stroke="#8B5CF6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#stream)"/>
+<text x="932" y="98" fill="#A1A1AA" font-size="13" font-family="DejaVu Sans" font-weight="400" text-anchor="start">Operational Kafka</text>
+<path d="M1090 93 h34" fill="none" stroke="#BEF264" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6" marker-end="url(#truth)"/>
+<text x="1134" y="98" fill="#A1A1AA" font-size="13" font-family="DejaVu Sans" font-weight="400" text-anchor="start">Simulation truth</text>
+<path d="M1280 93 h34" fill="none" stroke="#A1A1AA" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6" marker-end="url(#offline)"/>
+<text x="1324" y="98" fill="#A1A1AA" font-size="13" font-family="DejaVu Sans" font-weight="400" text-anchor="start">Offline / static</text>
+<rect x="48" y="146" width="1444" height="482" rx="18" fill="#121113" stroke="#483A63"/>
+<text x="76" y="178" fill="#CCB9FF" font-size="16" font-family="DejaVu Sans" font-weight="700" text-anchor="start">CONDENSE  /  LIVE PROCESSING</text>
+<text x="1462" y="178" fill="#A1A1AA" font-size="14" font-family="DejaVu Sans" font-weight="400" text-anchor="end">Managed Kafka · independently deployed connectors</text>
+<path d="M276 306 H333" fill="none" stroke="#8B5CF6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#stream)"/>
+<path d="M547 306 H604 V247 H655" fill="none" stroke="#8B5CF6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#stream)"/>
+<path d="M547 306 H604 V384 H655" fill="none" stroke="#8B5CF6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#stream)"/>
+<path d="M885 247 H957 V286 H1022" fill="none" stroke="#8B5CF6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#stream)"/>
+<path d="M885 384 H957 V325 H1022" fill="none" stroke="#8B5CF6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#stream)"/>
+<path d="M1212 305 H1270" fill="none" stroke="#8B5CF6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#stream)"/>
+<path d="M1245 305 V644 H1450 V701" fill="none" stroke="#8B5CF6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#stream)"/>
+<path d="M439 341 V526 H545" fill="none" stroke="#BEF264" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6" marker-end="url(#truth)"/>
+<path d="M660 565 V637 H531 V690 H575 V702" fill="none" stroke="#BEF264" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6" marker-end="url(#truth)"/>
+<path d="M902 613 V701" fill="none" stroke="#A1A1AA" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6" marker-end="url(#offline)"/>
+<path d="M746 783 V855" fill="none" stroke="#A1A1AA" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6" marker-end="url(#offline)"/>
+<path d="M942 896 H1123" fill="none" stroke="#A1A1AA" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6" marker-end="url(#offline)"/>
+<rect x="79" y="265" width="197" height="76" rx="12" fill="#191919" stroke="#3B3642"/>
+<rect x="92" y="281" width="3" height="43" rx="1" fill="#8B5CF6" stroke="none"/>
+<text x="104" y="297" fill="#F5F3FA" font-size="14" font-family="DejaVu Sans" font-weight="700" text-anchor="start">Telematics Simulator</text>
+<text x="104" y="319" fill="#A1A1AA" font-size="12" font-family="DejaVu Sans" font-weight="400" text-anchor="start">Native Condense source</text>
+<rect x="337" y="265" width="210" height="76" rx="12" fill="#191919" stroke="#3B3642"/>
+<rect x="350" y="281" width="3" height="43" rx="1" fill="#8B5CF6" stroke="none"/>
+<text x="362" y="297" fill="#F5F3FA" font-size="14" font-family="DejaVu Sans" font-weight="700" text-anchor="start">Telemetry enrichment</text>
+<text x="362" y="319" fill="#A1A1AA" font-size="12" font-family="DejaVu Sans" font-weight="400" text-anchor="start">Synthetic motion and faults</text>
+<rect x="661" y="209" width="224" height="76" rx="12" fill="#191919" stroke="#3B3642"/>
+<rect x="674" y="225" width="3" height="43" rx="1" fill="#8B5CF6" stroke="none"/>
+<text x="686" y="241" fill="#F5F3FA" font-size="14" font-family="DejaVu Sans" font-weight="700" text-anchor="start">Physics localization</text>
+<text x="686" y="263" fill="#A1A1AA" font-size="12" font-family="DejaVu Sans" font-weight="400" text-anchor="start">Motion and GPS integrity</text>
+<rect x="661" y="346" width="224" height="76" rx="12" fill="#191919" stroke="#3B3642"/>
+<rect x="674" y="362" width="3" height="43" rx="1" fill="#8B5CF6" stroke="none"/>
+<text x="686" y="378" fill="#F5F3FA" font-size="14" font-family="DejaVu Sans" font-weight="700" text-anchor="start">ML anomaly detection</text>
+<text x="686" y="400" fill="#A1A1AA" font-size="12" font-family="DejaVu Sans" font-weight="400" text-anchor="start">Causal sensor models</text>
+<rect x="1026" y="265" width="186" height="76" rx="12" fill="#191919" stroke="#3B3642"/>
+<rect x="1039" y="281" width="3" height="43" rx="1" fill="#8B5CF6" stroke="none"/>
+<text x="1051" y="297" fill="#F5F3FA" font-size="14" font-family="DejaVu Sans" font-weight="700" text-anchor="start">Evidence fusion</text>
+<text x="1051" y="319" fill="#A1A1AA" font-size="12" font-family="DejaVu Sans" font-weight="400" text-anchor="start">Join, score and select</text>
+<rect x="1274" y="265" width="191" height="76" rx="12" fill="#191919" stroke="#3B3642"/>
+<rect x="1287" y="281" width="3" height="43" rx="1" fill="#8B5CF6" stroke="none"/>
+<text x="1299" y="297" fill="#F5F3FA" font-size="14" font-family="DejaVu Sans" font-weight="700" text-anchor="start">Dashboard output</text>
+<text x="1299" y="319" fill="#A1A1AA" font-size="12" font-family="DejaVu Sans" font-weight="400" text-anchor="start">Fusion output connector</text>
+<rect x="550" y="488" width="253" height="76" rx="12" fill="#191919" stroke="#3B3642"/>
+<rect x="563" y="504" width="3" height="43" rx="1" fill="#BEF264" stroke="none"/>
+<text x="575" y="520" fill="#F5F3FA" font-size="14" font-family="DejaVu Sans" font-weight="700" text-anchor="start">Simulation ground truth</text>
+<text x="575" y="542" fill="#A1A1AA" font-size="12" font-family="DejaVu Sans" font-weight="400" text-anchor="start">True positions and injected faults</text>
+<rect x="211.0" y="231" width="188" height="23" rx="5" fill="#17141D" stroke="none"/>
+<text x="305" y="246" fill="#C4B0FF" font-size="12" font-family="DejaVu Sans Mono" font-weight="400" text-anchor="middle">r3ge_vehicle_telematics</text>
+<rect x="502.0" y="428" width="188" height="23" rx="5" fill="#17141D" stroke="none"/>
+<text x="596" y="443" fill="#C4B0FF" font-size="12" font-family="DejaVu Sans Mono" font-weight="400" text-anchor="middle">r3ge_enriched_telemetry</text>
+<rect x="869.0" y="210" width="166" height="23" rx="5" fill="#17141D" stroke="none"/>
+<text x="952" y="225" fill="#C4B0FF" font-size="12" font-family="DejaVu Sans Mono" font-weight="400" text-anchor="middle">r3ge_physics_results</text>
+<rect x="888.0" y="398" width="128" height="23" rx="5" fill="#17141D" stroke="none"/>
+<text x="952" y="413" fill="#C4B0FF" font-size="12" font-family="DejaVu Sans Mono" font-weight="400" text-anchor="middle">r3ge_ml_results</text>
+<rect x="1163.0" y="231" width="158" height="23" rx="5" fill="#17141D" stroke="none"/>
+<text x="1242" y="246" fill="#C4B0FF" font-size="12" font-family="DejaVu Sans Mono" font-weight="400" text-anchor="middle">r3ge_fusion_results</text>
+<rect x="385.0" y="477" width="144" height="23" rx="5" fill="#17141D" stroke="none"/>
+<text x="457" y="492" fill="#BEF264" font-size="12" font-family="DejaVu Sans Mono" font-weight="400" text-anchor="middle">r3ge_ground_truth</text>
+<rect x="824" y="550" width="337" height="62" rx="12" fill="#1B1920" stroke="#3B3642"/>
+<text x="841" y="575" fill="#F5F3FA" font-size="14" font-family="DejaVu Sans" font-weight="700" text-anchor="start">Kafka retention window</text>
+<text x="841" y="596" fill="#A1A1AA" font-size="12" font-family="DejaVu Sans" font-weight="400" text-anchor="start">Read-only capture of all six topics</text>
+<text x="79" y="671" fill="#A1A1AA" font-size="13" font-family="DejaVu Sans" font-weight="700" text-anchor="start">OFFLINE DEVELOPMENT</text>
+<text x="550" y="671" fill="#A1A1AA" font-size="13" font-family="DejaVu Sans" font-weight="700" text-anchor="start">EVALUATION AND RECORDED REPLAY</text>
+<text x="1128" y="671" fill="#A1A1AA" font-size="13" font-family="DejaVu Sans" font-weight="700" text-anchor="start">LIVE VIEWING AND PUBLIC DEMO</text>
+<rect x="79" y="706" width="390" height="76" rx="12" fill="#191919" stroke="#3B3642"/>
+<rect x="92" y="722" width="3" height="43" rx="1" fill="#A1A1AA" stroke="none"/>
+<text x="104" y="738" fill="#F5F3FA" font-size="14" font-family="DejaVu Sans" font-weight="700" text-anchor="start">Offline ML training and calibration</text>
+<text x="104" y="760" fill="#A1A1AA" font-size="12" font-family="DejaVu Sans" font-weight="400" text-anchor="start">Normal synthetic windows fit the versioned model</text>
+<text x="103" y="804" fill="#A1A1AA" font-size="12" font-family="DejaVu Sans" font-weight="400" text-anchor="start">Labeled development splits calibrate thresholds.</text>
+<text x="103" y="826" fill="#A1A1AA" font-size="12" font-family="DejaVu Sans" font-weight="400" text-anchor="start">The artifact is packaged with the ML engine.</text>
+<rect x="550" y="707" width="392" height="76" rx="12" fill="#191919" stroke="#3B3642"/>
+<rect x="563" y="723" width="3" height="43" rx="1" fill="#BEF264" stroke="none"/>
+<text x="575" y="739" fill="#F5F3FA" font-size="14" font-family="DejaVu Sans" font-weight="700" text-anchor="start">Offline experimental evaluation</text>
+<text x="575" y="761" fill="#A1A1AA" font-size="12" font-family="DejaVu Sans" font-weight="400" text-anchor="start">Join captured outputs with simulation ground truth</text>
+<rect x="1130" y="706" width="335" height="76" rx="12" fill="#191919" stroke="#3B3642"/>
+<rect x="1143" y="722" width="3" height="43" rx="1" fill="#8B5CF6" stroke="none"/>
+<text x="1155" y="738" fill="#F5F3FA" font-size="14" font-family="DejaVu Sans" font-weight="700" text-anchor="start">Local live dashboard</text>
+<text x="1155" y="760" fill="#A1A1AA" font-size="12" font-family="DejaVu Sans" font-weight="400" text-anchor="start">FastAPI + React · consumes fusion Kafka</text>
+<rect x="550" y="858" width="392" height="76" rx="12" fill="#191919" stroke="#3B3642"/>
+<rect x="563" y="874" width="3" height="43" rx="1" fill="#A1A1AA" stroke="none"/>
+<text x="575" y="890" fill="#F5F3FA" font-size="14" font-family="DejaVu Sans" font-weight="700" text-anchor="start">Sanitized recorded session</text>
+<text x="575" y="912" fill="#A1A1AA" font-size="12" font-family="DejaVu Sans" font-weight="400" text-anchor="start">600 original fusion events with matched simulation truth</text>
+<rect x="1130" y="858" width="335" height="76" rx="12" fill="#191919" stroke="#3B3642"/>
+<rect x="1143" y="874" width="3" height="43" rx="1" fill="#BEF264" stroke="none"/>
+<text x="1155" y="890" fill="#F5F3FA" font-size="14" font-family="DejaVu Sans" font-weight="700" text-anchor="start">Public Vercel replay</text>
+<text x="1155" y="912" fill="#A1A1AA" font-size="12" font-family="DejaVu Sans" font-weight="400" text-anchor="start">Static assets and browser playback</text>
+<text x="79" y="970" fill="#A1A1AA" font-size="14" font-family="DejaVu Sans" font-weight="400" text-anchor="start">Simulation ground truth is reserved for evaluation. Deployed inference consumes sensor observations.</text>
+</svg>
